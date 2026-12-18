@@ -1,0 +1,13 @@
+# Configuração local do Claude Code (pessoal)
+.claude/settings.local.json
+
+# Sistema e editores
+.DS_Store
+*.swp
+.idea/
+.vscode/
+__pycache__/
+
+# Temporários do Office/LibreOffice (ao abrir os .docx das fontes)
+~$*
+.~lock.*#
