@@ -1,0 +1,33 @@
+# Adaptador local: usado quando o projeto escolhe local para artefatos e/ou cards.
+# Caminhos relativos a projects/<slug>/. Proposta, a confirmar com as Fases 2 e 3.
+fontes:
+  diretorio: fontes             # sempre local, independe dos backends (ADR 0005); sobrescrevível em project.yml
+  indice: INDEX.md              # template em templates/fontes-indice.md
+  id_formato: "F-{nnn}"
+  texto_extraido: texto/F-{nnn}.txt   # para fontes binárias (ADR 0005)
+
+artefatos:
+  diretorio: artefatos          # um .md por artefato, criado a partir de templates/artefatos/
+  arquivos:                     # artefato -> arquivo (formulário: um por stakeholder)
+    enquadramento: enquadramento.md
+    formulario-canvas: formulario-canvas-<stakeholder>.md
+    lean-canvas: lean-canvas.md
+    lista-hipoteses: lista-hipoteses.md
+    mvp-canvas: mvp-canvas.md
+    propostas-abordagens: propostas-abordagens-<E-nnn>.md
+    poc-canvas: poc-canvas-<E-nnn>.md
+    registro-decisao: registro-decisao-ciclo-<n>.md
+
+cards:
+  diretorio: cards              # um .md por card: frontmatter YAML + corpo (descrição)
+  arquivo: "{id}.md"
+  id_formato:
+    epico: "E-{nnn}"
+    story: "S-{nnn}"
+    experiment: "X-{nnn}"   # prefixos de card não-épico: proposta, a confirmar
+    spike: "SP-{nnn}"
+    enabler: "EN-{nnn}"
+    bug: "B-{nnn}"
+  frontmatter_minimo: [id, tipo, titulo, status, hipoteses]   # `hipoteses` = IDs H-nnn (ADR 0002)
+  # Épicos (schemas/epico.md): além do mínimo, `ciclo`, `duracao_maxima`, `valida_para` (só PoC), `construcao_no_ciclo` (só MVP), `poc_canvas` (só PoC), `mvp_canvas` (só MVP).
+  # Campos comuns dos cards que não são épicos: `schemas/card.md`. Workflow no Jira a definir (config/atlassian.yml).

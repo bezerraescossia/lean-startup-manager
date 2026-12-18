@@ -1,0 +1,22 @@
+# Copiar para projects/<slug>/project.yml. Só ponteiros e escolhas de backend:
+# o estado do projeto vive nos artefatos e nos cards (ADR 0004).
+slug: <slug>                    # igual ao nome da pasta; minúsculas, números e hífen
+nome: <Nome do projeto>
+
+backends:
+  artefatos: local              # confluence | local
+  cards: local                  # jira | local
+
+# Obrigatório se backends.artefatos = confluence. Espaço e página raiz já devem existir (a automação não os cria).
+confluence:
+  space: <KEY>
+  pagina_raiz: <id ou título da página-pai dos artefatos; já deve existir>
+
+# Obrigatório se backends.cards = jira. O projeto Jira já deve existir.
+jira:
+  project: <KEY>
+
+# Opcional. Padrão: projects/<slug>/fontes (ADR 0005)
+fontes: fontes
+
+ciclo_atual: 1                  # incrementado na Fase 5, ao iniciar novo ciclo

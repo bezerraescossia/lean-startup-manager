@@ -1,0 +1,22 @@
+# Adaptador Atlassian: usado só quando o projeto escolhe confluence e/ou jira em project.yml.
+# Único lugar com detalhes específicos do Atlassian. Ver ADR 0006.
+confluence:
+  # <Projeto> = `nome` do project.yml. Título é a identidade do artefato.
+  titulos:
+    enquadramento: "<Projeto> — Enquadramento"
+    formulario-canvas: "<Projeto> — Formulário Canvas — <Stakeholder>"
+    lean-canvas: "<Projeto> — Lean Canvas"
+    lista-hipoteses: "<Projeto> — Lista de hipóteses"
+    mvp-canvas: "<Projeto> — MVP Canvas"
+    propostas-abordagens: "<Projeto> — Propostas de abordagens — <E-nnn>"
+    poc-canvas: "<Projeto> — PoC Canvas — <E-nnn>"
+    registro-decisao: "<Projeto> — Registro de decisão (ciclo <n>)"
+  localizacao:
+    busca: titulo_exato          # busca pelo título completo (ADR 0006)
+    escopo: espaco               # títulos são únicos no espaço; busca no espaço todo
+    pai_esperado: pagina_raiz    # do project.yml; artefato novo é criado como filho direto dela
+
+jira:
+  issue_types: {} # epico_poc, epico_mvp, epico_feature, story, experiment, spike, enabler, bug (hipótese não é card; PoC é label de experiment)
+  status: {}      # workflow por issue type
+  campos: {}      # campo/link para os IDs das hipóteses que o card valida

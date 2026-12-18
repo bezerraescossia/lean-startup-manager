@@ -1,0 +1,61 @@
+# Template de artefato: MVP Canvas
+
+**Tipo:** documento (`specs/transversal/ciclo-de-vida.md`): `Rascunho` | `Confirmado`; metadados comuns no topo.
+**Título da página:** `<Projeto> — MVP Canvas`
+**Natureza:** uma página, escrita na Fase 2 **antes** de qualquer construção: o que o MVP precisa provar. É **um só documento**: a Fase 3 o completa com as seções 6 a 11, depois que o épico de PoC que o destrava fechou e a abordagem foi decidida (Fase 4). O Histórico registra cada versão; completar um documento `Confirmado` o devolve a `Rascunho` até nova confirmação (`ciclo-de-vida.md`).
+
+## 1. Roteamento das hipóteses
+Uma linha por hipótese elegível (`specs/transversal/roteamento.md`). Confirmado pelo usuário.
+| ID | Classe | Importância | Destino (PoC, MVP, Feature ou Discovery contínuo) | Épico | Regra | Motivo / dispensa de PoC |
+|---|---|---|---|---|---|---|
+
+## 2. Hipóteses que o MVP valida
+| ID | Enunciado (resumo) | Classe | Importância | Métrica | Critério de sucesso | Critério de falha |
+|---|---|---|---|---|---|---|
+(Instantâneo da Lista na data deste documento; se a Lista mudar depois, o MVP Canvas é revisto.)
+
+## 3. Escopo
+- **Entra:**
+- **Fica de fora:**
+
+## 4. Duração e orçamento
+Da Fase 0 (Enquadramento): duração máxima, pessoas, dinheiro, limite do épico de PoC (consta no PoC Canvas). Se o ciclo é `apenas_factibilidade`: construção "fora do ciclo <n>", com o motivo.
+
+## 5. Riscos e dependências abertas
+Premissas fora do épico, riscos técnicos e de prazo, pendências ("sem resposta").
+
+## 6. PoC do MVP *(Fase 3)*
+Resumo e link para o **PoC Canvas** do épico de PoC que destrava este MVP (`templates/artefatos/poc-canvas.md`): épico, estado, e o resultado por hipótese de factibilidade (sustenta, refuta ou inconclusivo, com o nível), copiado do PoC Canvas e da Lista, sem reinterpretar. "Não aplicável" se não há épico de PoC (hipóteses dispensadas, com motivo).
+
+## 7. Abordagem técnica *(Fase 3)*
+Em branco enquanto o épico de PoC não fechou. Copiada da **decisão do PoC Canvas** (seção de decisão); não se decide aqui.
+- **Abordagem escolhida:** (o como: mecanismo, ferramentas, etapas)
+- **Alternativas testadas:** (resumo, com link ao PoC Canvas)
+- **Motivo da escolha:**
+- **Se o PoC foi dispensado:** a evidência de nível 1 sólida e quem decidiu (decisão humana).
+- **Quem confirmou a escolha** e quando.
+
+## 8. Ponto de chegada *(Fase 3, produzido por um spike)*
+O que, concretamente observável, faz o critério de sucesso das hipóteses do MVP passar: os cenários finais e os elementos de cada um. **Condição para fatiar**: sem o ponto de chegada confirmado, as stories não são criadas; se ainda não é conhecido, a Fase 3 cria antes o spike que o produz. Nada inventado: cada item tem fonte (F-nnn, a Lista ou decisão humana).
+- **Spike que o produz:** `SP-<nnn>` · **Confirmado por e em:**
+| # | Cenário final | Elementos e dimensões de complexidade | Hipótese que cobre | Fonte |
+|---|---|---|---|---|
+
+## 9. Primeira fatia vertical *(Fase 3)*
+A menor fatia que atravessa **todas** as camadas da solução, cada componente na forma mais simples.
+- **Camadas atravessadas:**
+- **Hipótese que permite medir:**
+- **O que mede / como testar logo ao concluir:**
+- **Cabe na iteração:** sim (se não, dividir)
+
+## 10. Fatias seguintes (esboço) *(Fase 3)*
+Da mais simples para a mais complexa, cada uma com a hipótese que mede. As stories em si são cards.
+| # | Fatia (o que amplia) | Hipótese | Depende de |
+|---|---|---|---|
+
+## 11. Ajustes depois do PoC *(Fase 3)*
+O que mudou: escopo, duração restante dentro do ciclo, riscos, dependências abertas, hipóteses reclassificadas. Mudança de hipótese ou de roteamento vai também à Lista e ao histórico dela.
+
+## Histórico
+| Data | Mudança | Motivo |
+|---|---|---|
