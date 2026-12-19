@@ -39,7 +39,7 @@ Não existe `apagar`. A automação nunca remove artefatos nem cards.
 | `criar` | Criar o diretório se faltar; gerar o arquivo a partir do template (`templates/artefatos/<artefato>.md`): trocar `<Projeto>` e preencher o cabeçalho, mantendo as seções. |
 | `ler` | Ler o arquivo; a versão é o hash do conteúdo. |
 | `atualizar` | Reler, conferir o hash, editar as seções afetadas, gravar. |
-| Metadados | Frontmatter YAML padrão de `specs/transversal/ciclo-de-vida.md`: `artefato`, `projeto`, `status`, `confirmado_por`, `confirmado_em`, `atualizado_em` (documentos); registros vivos levam só `artefato`, `projeto` e `atualizado_em`. |
+| Metadados | Frontmatter YAML padrão de `specs/transversal/ciclo-de-vida.md`: `artefato`, `projeto`, `status`, `atualizado_em` (documentos); registros vivos levam só `artefato`, `projeto` e `atualizado_em`. |
 | Confirmação | Escrita local não exige confirmação extra (AGENTS.md). Decisões que o método reserva ao humano continuam exigindo confirmação. |
 
 ## Backend `confluence` (artefatos)

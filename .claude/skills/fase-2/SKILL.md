@@ -50,7 +50,7 @@ Seguir a ordem da tabela de `specs/2-epicos.md`.
 - Duração e orçamento: do Enquadramento. Ciclo `apenas_poc`: construção marcada "fora do ciclo n", com o motivo; `limites_mvp` "não aplicável" se for o caso. Duração máxima do épico dentro do ciclo, nunca presumida.
 - Riscos e dependências abertas: das hipóteses, da Revisão externa do Canvas e do que ficou "sem resposta".
 - Seções 6 a 11 em branco (preenchidas na Fase 3, depois que o épico de PoC fechar).
-- Gravar como `Rascunho`. **Só um humano confirma**: perguntar quem confirma (nome) e registrar `confirmado_por`, `confirmado_em` e a linha no Histórico (`ciclo-de-vida.md`).
+- Gravar como `Rascunho`. **Só um humano confirma**: perguntar quem confirma (nome) e registrar a linha no Histórico, com quem e quando (`ciclo-de-vida.md`).
 
 **Passos 5 a 7: Épicos de MVP, Feature e PoC.** Só depois do roteamento confirmado, criar os cards em `Backlog` (`schemas/epico.md`), **nesta ordem**: o de MVP (`tipo = mvp`, `construcao_no_ciclo`, `mvp_canvas`), os de Feature, e por último o de PoC (`tipo = poc`, `valida_para` apontando para um desses, `poc_canvas`), todos com `hipoteses` (IDs), `ciclo` e `duracao_maxima`. Antes de criar, localizar (`backends.md`); em dúvida, perguntar. Local: sem confirmação extra. Jira: **confirmar antes de escrever**.
 

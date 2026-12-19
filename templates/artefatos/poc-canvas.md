@@ -1,6 +1,6 @@
 # Template de artefato: PoC Canvas
 
-**Tipo:** documento (`specs/transversal/ciclo-de-vida.md`): `Rascunho` | `Confirmado`; metadados comuns no topo (`artefato: poc-canvas`, `projeto`, `epico`, `valida_para`, `ciclo`, `status`, `confirmado_por`, `confirmado_em`, `atualizado_em`). Campos em `schemas/poc-canvas.md`.
+**Tipo:** documento (`specs/transversal/ciclo-de-vida.md`): `Rascunho` | `Confirmado`; metadados comuns no topo (`artefato: poc-canvas`, `projeto`, `epico`, `valida_para`, `ciclo`, `status`, `atualizado_em`; quem confirmou e quando ficam no Histórico). Campos em `schemas/poc-canvas.md`.
 **Título da página:** `PoC Canvas — <E-nnn>`
 **Natureza:** um por **épico de PoC**, no mesmo padrão do MVP Canvas. Um só documento: criado na **Fase 2** (seções 1 a 5), completado na **Fase 3** (6 a 8: ponto de chegada, abordagens e fatias) e na **Fase 4** (9 a 11). O Histórico registra as versões; completar um documento `Confirmado` o devolve a `Rascunho` até nova confirmação (`ciclo-de-vida.md`).
 

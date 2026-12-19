@@ -48,7 +48,7 @@ Aplicar as validações de `specs/0-enquadramento.md` e as regras de `schemas/en
 ## 6. Confirmar e gravar
 1. Mostrar a página inteira.
 2. Pedir a confirmação. Perguntar quem confirma (nome) e registrar a data.
-3. Sem confirmação: gravar como `Rascunho`. Com confirmação: `Confirmado`, com `confirmado_por`, `confirmado_em` e entrada no Histórico (`specs/transversal/ciclo-de-vida.md`).
+3. Sem confirmação: gravar como `Rascunho`. Com confirmação: `Confirmado`, com a entrada no Histórico (quem e quando, `specs/transversal/ciclo-de-vida.md`).
 4. Gravar com `criar` ou `atualizar` (`backends.md`). Local: sem confirmação extra. Confluence: confirmar antes de escrever.
 
 ## 7. Encerrar

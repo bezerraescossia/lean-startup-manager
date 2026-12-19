@@ -16,7 +16,6 @@ Conteúdo do artefato Enquadramento (`templates/artefatos/enquadramento.md`). Um
 | `sprint` | duração | sim | Duração fixa do sprint (cadência de revisão do mapa de hipóteses; toda fatia vertical deve caber nele). Maior que zero. Referência da metodologia (sugestão, não padrão): 1 a 4 semanas. Nunca estimado pela automação. |
 | `restricoes[]` | lista | sim (pode ser "nenhuma conhecida", explícito) | Descrição e origem. |
 | `status` | enum | sim | `Rascunho` \| `Confirmado`. |
-| `confirmado_por` / `confirmado_em` | texto / data | se `Confirmado` | Quem confirmou e quando. |
 
 ### `stakeholders[]`
 | Campo | Regra |
@@ -55,7 +54,7 @@ Obrigatório quando algum ciclo tem `escopo = mvp_completo`. Se todos os ciclos 
 1. `decisor.nome` é uma pessoa nomeada e consta em `stakeholders[]`.
 2. Nenhum valor de `decisor`, `orcamento`, `limites_mvp` ou `sprint` pode vir apenas da automação: exige confirmação humana registrada.
 3. Item que vem de fonte cita `F-<nnn>` e trecho. Não há marcação de origem além disso; a página inteira é `Rascunho` até a confirmação.
-4. `status = Confirmado` exige todos os campos obrigatórios preenchidos e `confirmado_por`/`confirmado_em`.
+4. `status = Confirmado` exige todos os campos obrigatórios preenchidos e uma entrada de confirmação (quem e quando) no Histórico.
 5. Novo ciclo acrescenta item em `orcamento[]`; não altera os anteriores.
 6. Mudança de decisor, stakeholder ou restrição entra no histórico com data e motivo; nunca sobrescreve.
 

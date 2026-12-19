@@ -1,6 +1,6 @@
 # Template de artefato: Propostas de abordagens
 
-**Tipo:** documento (`specs/transversal/ciclo-de-vida.md`): `Rascunho` | `Confirmado`; metadados comuns no topo (`artefato: propostas-abordagens`, `projeto`, `status`, `confirmado_por`, `confirmado_em`, `atualizado_em`), mais `epico` e `ciclo`.
+**Tipo:** documento (`specs/transversal/ciclo-de-vida.md`): `Rascunho` | `Confirmado`; metadados comuns no topo (`artefato: propostas-abordagens`, `projeto`, `status`, `atualizado_em`; quem confirmou e quando ficam no Histórico), mais `epico` e `ciclo`.
 **Título da página:** `Propostas de abordagens — <E-nnn>`
 **Natureza:** escrito na **Fase 3** (passo 2), a partir do relatório do agente `proponente-de-abordagens`, **antes** de qualquer PoC. É o que o humano lê para decidir quais abordagens viram experimentos PoC. Um por épico; uma seção por hipótese. **Toda proposta é nível 0**: sugestão, não evidência.
 **Quem grava:** a skill `fase-3` (o agente é somente leitura). O conteúdo do agente é transcrito sem reescrever o mérito; a skill só organiza.

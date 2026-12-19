@@ -22,7 +22,7 @@ Em todos os artefatos do tipo documento, conferir o padrão de `specs/transversa
 Classifique cada verificação como **Erro** (impede o critério de conclusão), **Aviso** (precisa de julgamento humano) ou **OK**.
 
 ### Fase 0 (Enquadramento)
-- Página existe; `status` é `Rascunho` ou `Confirmado`; se `Confirmado`, `confirmado_por` e `confirmado_em` preenchidos e entrada no Histórico (Erro); se `Rascunho`, esses campos vazios (Erro). Vale para todos os documentos (`specs/transversal/ciclo-de-vida.md`).
+- Página existe; `status` é `Rascunho` ou `Confirmado`; se `Confirmado`, existe no Histórico uma entrada de confirmação com quem e quando (Erro se não houver). Vale para todos os documentos (`specs/transversal/ciclo-de-vida.md`).
 - Nome igual ao `nome` do `project.yml`; objetivo preenchido (Erro).
 - Tipo é `produto_proprio` ou `startup_parceira` (Erro).
 - Cada stakeholder tem papel e interesse (Erro).

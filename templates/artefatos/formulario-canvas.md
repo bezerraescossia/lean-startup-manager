@@ -2,7 +2,7 @@
 
 **Título:** `Formulário Canvas — <Stakeholder>`
 **Natureza:** um formulário por stakeholder, preenchido na entrevista da Fase 1 (passo 1). É a entrada do Lean Canvas (passo 2).
-**Metadados:** padrão de `specs/transversal/ciclo-de-vida.md` (status `Rascunho` | `Confirmado`, confirmado por, confirmado em), mais stakeholder, papel e interesse (da página de enquadramento), entrevistador, data, formato (entrevista, formulário assíncrono, workshop).
+**Metadados:** padrão de `specs/transversal/ciclo-de-vida.md` (status `Rascunho` | `Confirmado`; quem confirmou e quando ficam no Histórico), mais stakeholder, papel e interesse (da página de enquadramento), entrevistador, data, formato (entrevista, formulário assíncrono, workshop).
 O formulário pode ser por stakeholder (quando as fontes o identificam) ou único (`Fontes`). Não há marcação de origem (entrevista ou fontes): a resposta cita a fonte, quando existe.
 
 ## Como preencher

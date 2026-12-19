@@ -2,7 +2,7 @@
 
 **Título da página:** `Lean Canvas`
 **Pai:** pasta "Artefatos" do projeto (ADR 0020; não é filho da página de enquadramento — correção de divergência).
-**Metadados no topo:** padrão de `specs/transversal/ciclo-de-vida.md` (status `Rascunho` | `Confirmado`, confirmado por, confirmado em), mais versão do Canvas e revisor externo (produto próprio). A revisão externa é a seção abaixo e um portão da Fase 1, não um status.
+**Metadados no topo:** padrão de `specs/transversal/ciclo-de-vida.md` (status `Rascunho` | `Confirmado`; quem confirmou e quando ficam no Histórico), mais versão do Canvas e revisor externo (produto próprio). A revisão externa é a seção abaixo e um portão da Fase 1, não um status.
 
 O Canvas fica limpo: sem marcação de tipo (afirmação, decisão, restrição, objetivo, contexto ou lacuna) nem de Fato ou Hipótese nos itens. A classificação (fato, hipótese, nível, importância) vive na Lista de hipóteses, que aponta o bloco de origem de cada item.
 

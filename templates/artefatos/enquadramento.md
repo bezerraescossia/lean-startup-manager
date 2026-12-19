@@ -2,7 +2,7 @@
 
 **Título:** `Enquadramento`
 **Pai:** pasta "Artefatos" do projeto, dentro da página raiz (`pagina_raiz`, no Confluence; ADR 0020).
-**Metadados:** padrão de `specs/transversal/ciclo-de-vida.md` (status `Rascunho` | `Confirmado`, confirmado por, confirmado em). Campos em `schemas/enquadramento.md`.
+**Metadados:** padrão de `specs/transversal/ciclo-de-vida.md` (status `Rascunho` | `Confirmado`; quem confirmou e quando ficam no Histórico). Campos em `schemas/enquadramento.md`.
 Itens que vêm de fontes citam `F-<nnn>` e trecho; os demais não levam marcação de origem. A página é `Rascunho` até a confirmação humana.
 
 ## Nome e objetivo
