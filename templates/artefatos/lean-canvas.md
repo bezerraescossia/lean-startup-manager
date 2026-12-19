@@ -21,7 +21,7 @@ Em uma frase: por que o cliente escolheria isto.
 **Alternativas existentes:** <...>
 
 ## 3. Solução
-Capacidades observáveis (o quê), em prosa, respondendo direto ao problema do bloco 2. Abordagens e mecanismos não entram aqui; ficam no Formulário Canvas e vão para o épico de PoC (Fases 2 e 3).
+**Como escrever:** capacidades observáveis (o quê), em prosa, respondendo direto ao problema do bloco 2. Abordagens e mecanismos não entram aqui; ficam no Formulário Canvas e vão para o épico de PoC (Fases 2 e 3).
 <...>
 
 ## 4. Segmento de clientes
