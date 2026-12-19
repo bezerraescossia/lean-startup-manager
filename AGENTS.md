@@ -28,5 +28,5 @@ atualizar ao concluir ou ao surgir uma pendência.
 - Ler `backends` do `project.yml` antes de qualquer leitura ou escrita; nunca assumir Atlassian.
 - Escrita no Confluence/Jira é ação externa: confirmar com o usuário antes, salvo autorização explícita. Escrita local não exige confirmação extra.
 - Hipótese **não é card**: é item da lista de hipóteses (artefato). Cards (épicos, stories, PoCs) referenciam os IDs `H-<nnn>` que validam (ADR 0002).
-- Decisões de design do repositório viram ADR em `docs/adr/`.
+- Decisões de design do repositório viram ADR em `docs/adr/`. Mudança de processo (ADR, `METHODOLOGY.md`, `specs/`, `templates/`, `schemas/`) é sempre **proposta antes de commitada**: redigir o ADR com status `proposto`, mostrar seu texto e o que ele muda em cascata, e só commitar (ADR `aceito` e as mudanças correspondentes) depois de aprovação explícita do usuário sobre o texto do ADR — concordar com a ideia em conversa não é essa aprovação.
 - Idioma: português do Brasil.
