@@ -8,23 +8,25 @@ O Canvas fica limpo: sem marcação de tipo (afirmação, decisão, restrição,
 
 **Ordem de leitura (ADR 0023):** os nove blocos são os da metodologia; a ordem de apresentação aqui é a que ajuda quem revisa de fora a entender o produto rápido — proposta de valor primeiro, problema e solução em seguida, só depois segmento, canais, receita, custos, métricas e vantagem.
 
+**Escrita (ADR 0024):** cada bloco é prosa corrida (um ou poucos parágrafos), nunca lista de bullets. Bullets ficam só para as tabelas "Revisão externa" e "Histórico".
+
 ## 1. Proposta de valor única
 Em uma frase: por que o cliente escolheria isto.
 <...>
 
 ## 2. Problema
-**Como escrever:** `<quem>` quer/precisa `<objetivo>`, porém `<problema específico>`, `<quando/contexto>`. Isso resulta em `<impacto concreto>`. Sem resolver, `<consequência>`. Não descrever a solução aqui — só o problema, de quem e por que importa.
+**Como escrever:** `<quem>` quer/precisa `<objetivo>`, porém `<problema específico>`, `<quando/contexto>`. Isso resulta em `<impacto concreto>`. Sem resolver, `<consequência>`. Um parágrafo corrido; não descrever a solução aqui — só o problema, de quem e por que importa.
 *Exemplo: pequenos varejistas querem saber quanto estoque têm em tempo real, porém hoje dependem de contagens manuais semanais, o que atrasa decisões de compra. Sem isso, perdem vendas recorrentes por ruptura de estoque.*
-- <...>
-- **Alternativas existentes:** <...>
+<...>
+**Alternativas existentes:** <...>
 
 ## 3. Solução
-Capacidades observáveis (o quê), respondendo direto a cada problema do bloco 2. Abordagens e mecanismos não entram aqui; ficam no Formulário Canvas e vão para o épico de PoC (Fases 2 e 3).
+Capacidades observáveis (o quê), em prosa, respondendo direto ao problema do bloco 2. Abordagens e mecanismos não entram aqui; ficam no Formulário Canvas e vão para o épico de PoC (Fases 2 e 3).
 <...>
 
 ## 4. Segmento de clientes
-- <...>
-- **Early adopters:** <...>
+<...>
+**Early adopters:** <...>
 
 ## 5. Canais
 <...>
