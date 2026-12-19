@@ -21,7 +21,8 @@ Em uma frase: por que o cliente escolheria isto.
 **Alternativas existentes:** <...>
 
 ## 3. Solução
-**Como escrever:** capacidades observáveis (o quê), em prosa, respondendo direto ao problema do bloco 2. Abordagens e mecanismos não entram aqui; ficam no Formulário Canvas e vão para o épico de PoC (Fases 2 e 3).
+**Como escrever (ADR 0025):** para cada problema relevante do bloco 2, a capacidade (o quê) que o resolve e o resultado que ela entrega — poucas capacidades, as principais, nunca uma lista de tudo que o produto poderia fazer. Abordagens e mecanismos não entram aqui; ficam no Formulário Canvas e vão para o épico de PoC (Fases 2 e 3).
+*Exemplo: para o atraso na reposição, a solução mostra o estoque atualizado em tempo real a cada venda, eliminando a contagem manual semanal.*
 <...>
 
 ## 4. Segmento de clientes
