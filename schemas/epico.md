@@ -11,7 +11,7 @@ Card de épico, de PoC, de MVP ou de Feature (`templates/cards/epico-poc.md`, `e
 | `ciclo` | inteiro | sim | Ciclo do orçamento (Enquadramento) em que o épico vive. |
 | `duracao_maxima` | duração | sim | Limite do épico. Regras em `specs/2-epicos.md`. Nunca presumida. |
 | `valida_para` | ID de épico | só no PoC | Épico que o PoC destrava: o MVP ("PoC do MVP") ou a Feature ("PoC da Feature X"). Deve existir e ser `mvp` ou `feature`. |
-| `construcao_no_ciclo` | enum | só no MVP | `neste_ciclo` \| `fora_do_ciclo` (quando o ciclo é `apenas_factibilidade`). |
+| `construcao_no_ciclo` | enum | só no MVP | `neste_ciclo` \| `fora_do_ciclo` (quando o ciclo é `apenas_poc`). |
 | `poc_canvas` | referência | só no PoC | Ponteiro ao PoC Canvas (documento único, completado nas Fases 3 e 4). |
 | `mvp_canvas` | referência | só no MVP | Ponteiro ao MVP Canvas (documento único, completado na Fase 3). |
 | `revisado_por` | texto | se `status` ≠ `Backlog` | Pessoa nomeada (nome completo) que decidiu mover o épico de `Backlog` para `Elaboration`. Decisão humana. Funciona igual no local (frontmatter) e no Jira (campo equivalente, a mapear em `config/atlassian.yml`). |
@@ -40,7 +40,7 @@ A passagem `Backlog` → `Elaboration` é **decisão humana**: a automação pro
 0. A Fase 2 só cria épicos com `status = Backlog`.
 1. `hipoteses` vazio: inválido (card sem hipótese fica fora do escopo).
 2. Hipótese inexistente na Lista, `Validada` ou `Refutada`: inválido.
-3. Ciclo `apenas_factibilidade`: `duracao_maxima` ≤ duração do ciclo; no épico de MVP, `construcao_no_ciclo = fora_do_ciclo` e `duracao_maxima` pode ser registrada como "fora do ciclo, a definir pelo decisor no ciclo que incluir construção" (nunca presumida).
+3. Ciclo `apenas_poc`: `duracao_maxima` ≤ duração do ciclo; no épico de MVP, `construcao_no_ciclo = fora_do_ciclo` e `duracao_maxima` pode ser registrada como "fora do ciclo, a definir pelo decisor no ciclo que incluir construção" (nunca presumida).
 4. Algum ciclo `mvp_completo`: MVP com `duracao_maxima` ≤ `limites_mvp.duracao_max`; PoC com `duracao_maxima` ≤ `limites_mvp.fracao_poc` (o limite do épico de PoC).
 5. `tipo = poc` exige `valida_para` (épico existente, `mvp` ou `feature`) e ao menos uma hipótese `factibilidade_tecnica` no épico. Épico `mvp` ou `feature` não tem `valida_para`.
 6. **Ordem:** o épico de MVP ou de Feature que tem um épico de PoC (cujo `valida_para` aponta para ele) só pode sair de `Backlog` depois que esse PoC estiver `Closed` com a decisão da abordagem registrada (ou o PoC dispensado, por decisão humana registrada).

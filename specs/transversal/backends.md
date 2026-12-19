@@ -48,8 +48,9 @@ Não existe `apagar`. A automação nunca remove artefatos nem cards.
 | Operação | Como |
 |---|---|
 | Título | Padrões em `config/atlassian.yml` (`confluence.titulos`). |
-| `localizar` | Procedimento do ADR 0006: busca por título exato no espaço; sob a `pagina_raiz` usa; fora dela, pergunta; título quase igual, pergunta; nenhum, inexistente. |
-| `criar` | Página filha direta da `pagina_raiz`, com o conteúdo do template. |
+| Pasta | Todo artefato vive dentro de uma pasta "Artefatos" (`confluence.pasta_artefatos`), filha direta da `pagina_raiz`. A automação cria essa pasta uma vez por projeto, na primeira escrita (ADR 0020); a pasta em si não é artefato (sem template, status ou confirmação). |
+| `localizar` | Procedimento do ADR 0006/0020: busca por título exato no espaço; sob a pasta "Artefatos" usa; fora dela, pergunta; título quase igual, pergunta; nenhum, inexistente. |
+| `criar` | Página filha direta da pasta "Artefatos", com o conteúdo do template. |
 | `ler` / `atualizar` | Ler a página e a versão; atualizar com a versão lida (falhar se mudou). |
 | Confirmação | Escrever no Confluence é ação externa: pedir confirmação antes, salvo autorização explícita (AGENTS.md). |
 

@@ -18,7 +18,7 @@ Fonte humana: METHODOLOGY.md, seção "Fase 3: Stories". A elaboração (detalha
 - **Épico de PoC:** o PoC Canvas está `Confirmado` (seções 1 a 5). Completar as seções 6 e 7 nesta fase o devolve a `Rascunho` (`ciclo-de-vida.md`); em rodadas seguintes, vale a confirmação das seções 1 a 5 registrada no Histórico e não alterada desde então (o validador confere), e as seções completadas depois são confirmadas por um humano ao fim.
 - **Épico de MVP:** o MVP Canvas está `Confirmado` e o épico de PoC dele, se houver, está `Closed` com a abordagem decidida (`schemas/epico.md`, regra 6).
 - **Épico de Feature:** as hipóteses de que ele depende foram validadas e o épico de PoC dele, se houver, está `Closed`.
-- Com `escopo = apenas_factibilidade` no ciclo, só o épico de PoC roda: cards de MVP e de Feature (construção) não se criam.
+- Com `escopo = apenas_poc` no ciclo, só o épico de PoC roda: cards de MVP e de Feature (construção) não se criam.
 - Todo card nasce em `Backlog`. **A automação nunca move um card de estado**; toda transição é humana.
 
 ## Regra do ponto de chegada (fatiamento reprodutível)
@@ -52,7 +52,7 @@ Consequência: a Fase 3 roda em **duas rodadas** por épico: a primeira cria o s
 ## Regras
 - Todo card carrega `hipoteses` (≥ 1) e o épico pai, exceto `enabler` e `bug`, que apontam o card que habilitam ou afetam. Hipótese medida pelo conjunto do épico, sem card próprio (por exemplo, o prazo do PoC), fica registrada no Canvas com o motivo.
 - **Fatia só com ponto de chegada confirmado:** sem ele, só o spike que o produz e enablers.
-- **Fatia vertical:** atravessa todas as camadas, rapidamente testável, cabe em uma iteração, deixa a solução utilizável e mede algo. Cada componente é real, ainda que na forma mais simples: uma resposta pronta, escrita à mão, para uma pergunta fixa não é fatia vertical, porque não exercita nenhuma camada real. Fatia que não cabe na iteração ou não é testável logo é dividida.
+- **Fatia vertical:** atravessa todas as camadas, rapidamente testável, cabe em um sprint, deixa a solução utilizável e mede algo. Cada componente é real, ainda que na forma mais simples: uma resposta pronta, escrita à mão, para uma pergunta fixa não é fatia vertical, porque não exercita nenhuma camada real. Fatia que não cabe no sprint ou não é testável logo é dividida.
 - A primeira fatia é a menor possível, com cada componente na forma mais simples; as seguintes aumentam em complexidade e em cenários. Feature é extensão da solução já validada.
 - **PoC:** alternativas para a mesma hipótese compartilham as mesmas entradas de teste e os mesmos critérios de comparação, definidos antes de executar (na elaboração, Fase 4).
 - Resposta "Não sabe" do Formulário mantém a hipótese de factibilidade no nível 0 (PoC necessário); "Sabe", com base concreta, permite dispensar o PoC, por decisão humana (`1-discovery.md`).
@@ -97,5 +97,4 @@ A lista de cards propostos; as abordagens a testar e as fatias do PoC; o MVP Can
 
 ## Em aberto
 - Prefixos dos IDs dos cards (`config/local.yml`).
-- Se o nome do escopo `apenas_factibilidade` muda para refletir o épico de PoC (ex.: `apenas_poc`).
 - Workflow e campos no Jira (`config/atlassian.yml`).

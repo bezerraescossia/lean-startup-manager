@@ -9,9 +9,8 @@ Lembretes do Rafael. Não são passos para a automação.
 ## Lembretes
 
 - [ ] Decidir quem pode confirmar cada documento (hoje: pessoa nomeada; no Registro de decisão, o decisor)
+- [ ] Rever se o orçamento por ciclo (tempo) e o limite de duração do épico de MVP (`limites_mvp.duracao_maxima`) são redundantes no caso comum (um único épico de MVP por ciclo); observado na Fase 0 do Palco Pro
 - [ ] Feature que só tem hipóteses de factibilidade (como tratá-la; `specs/2-epicos.md`, "Em aberto")
-- [ ] Nome do escopo `apenas_factibilidade` e do campo `fracao_poc`
-- [ ] Enquadramento e Lean Canvas podem ainda dizer "etapa de factibilidade" (texto legado)
 - [ ] Prefixos dos IDs de card (`config/local.yml`, "a confirmar")
 - [ ] Fase 4: skill `fase-4`, formato de EARS, templates de spike, enabler e bug, tasks do `Plan`
 - [ ] Fase 5 (Decisão): spec, template `registro-decisao` e skill
@@ -22,3 +21,4 @@ Lembretes do Rafael. Não são passos para a automação.
 - [ ] `evals/`: casos de teste com resultado esperado
 - [ ] `.claude/` como pasta oficial de skills e agentes, ou pasta neutra
 - [ ] `git init` e convenções de commit
+- [ ] Criar um "front-end" para facilitar a interação com o assistente

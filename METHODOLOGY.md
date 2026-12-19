@@ -54,9 +54,9 @@ flowchart TD
 
 | Artefato | Nasce na | O que contém |
 |---|---|---|
-| Página de enquadramento | Fase 0 | Nome e objetivo, tipo de projeto, stakeholders, decisor, orçamento por ciclo, limites de duração do MVP e restrições. |
+| Página de enquadramento | Fase 0 | Nome e objetivo, tipo de projeto, stakeholders, decisor, orçamento por ciclo, limites de duração do MVP, duração fixa do sprint e restrições. |
 | Lean Canvas | Fase 1 | Os nove blocos do produto, com alternativas existentes e early adopters como subitens. |
-| Lista de hipóteses | Fase 1, revista a cada iteração | Inclui, no topo, a matriz de evidência versus importância (*assumption mapping*), que posiciona cada item e apoia a priorização. Cada hipótese no formato "Acreditamos que X…", com classe, importância, nível de evidência, critérios de sucesso e de falha, dependências e status. Os fatos (evidência de nível 2) também ficam na lista, e cada item guarda as evidências que sustentam seu nível, com método, data e contexto. |
+| Lista de hipóteses | Fase 1, revista a cada sprint | Inclui, no topo, a matriz de evidência versus importância (*assumption mapping*), que posiciona cada item e apoia a priorização. Cada hipótese no formato "Acreditamos que X…", com classe, importância, nível de evidência, critérios de sucesso e de falha, dependências e status. Os fatos (evidência de nível 2) também ficam na lista, e cada item guarda as evidências que sustentam seu nível, com método, data e contexto. |
 | PoC Canvas | Fase 2 (criação), Fase 3 (abordagem e fatias), Fase 4 (resultado e decisão) | Resumo do épico de PoC e do que ele destrava (o MVP ou a Feature): hipóteses de factibilidade que valida, critérios de sucesso e de falha, escopo, duração, riscos, as abordagens testadas, as fatias do PoC, os resultados e a abordagem escolhida, com o motivo. |
 | MVP Canvas | Fase 2 (criação), Fase 3 (completado) | Resumo do épico de MVP: hipóteses que valida, critérios de sucesso e de falha, escopo, o que fica de fora, duração, orçamento, riscos e, depois do PoC, a abordagem técnica escolhida e a primeira fatia vertical. |
 | Épicos | Fase 2 | Épicos de PoC, de MVP e de Feature, cada um com a lista de hipóteses que valida. O épico de PoC referencia o MVP ou a Feature que ele destrava. |
@@ -86,12 +86,12 @@ Esta metodologia **não** cobre:
 - **Importância**: o quanto o projeto depende da hipótese, em duas faixas. É **alta** se, caso a hipótese seja falsa, o projeto cai ou muda de direção, e **baixa** caso contrário. Uma hipótese que é premissa de outra de importância alta herda a importância alta.
 - **Épico**: agrupamento de trabalho que valida um conjunto de hipóteses. Há três tipos: de **PoC**, de **MVP** e de **Feature**. O épico de PoC referencia o épico (MVP ou Feature) que ele destrava.
 - **Story**: unidade de trabalho de um épico. O épico registra quais hipóteses está validando, mas as stories não são as hipóteses. Elas são construídas a partir do que é necessário para validá-las.
-- **Fatia vertical**: story que atravessa todas as camadas da solução (interface, lógica, dados, integrações) com cada componente real, ainda que em sua forma mais simples, e entrega um comportamento completo. Deve ser rapidamente testável e caber dentro de uma iteração. A alternativa, dividir por camada técnica, não produz nada que se possa observar ou medir.
+- **Fatia vertical**: story que atravessa todas as camadas da solução (interface, lógica, dados, integrações) com cada componente real, ainda que em sua forma mais simples, e entrega um comportamento completo. Deve ser rapidamente testável e caber dentro de um sprint. A alternativa, dividir por camada técnica, não produz nada que se possa observar ou medir.
 - **PoC (*Proof of Concept*)**: trabalho técnico curto que testa se uma abordagem de solução é factível. É um épico próprio, **de PoC**, que referencia o épico que ele destrava (o "PoC do MVP" ou o "PoC da Feature X"). Seus cards são experimentos, em fatias verticais progressivas. Pode haver mais de uma abordagem para a mesma hipótese, cada uma testada por experimentos próprios.
 - **PoC Canvas**: documento que resume o épico de PoC (hipóteses, critérios, escopo, duração, riscos, abordagens, fatias, resultados e decisão da abordagem). Um só documento, criado na Fase 2 e completado nas Fases 3 e 4. O histórico registra as versões.
 - **MVP Canvas**: documento de uma página que resume o épico de MVP. É um só documento: criado na Fase 2 e completado na Fase 3, depois do PoC. O histórico do documento registra as versões.
-- **Iteração**: período de 2 a 4 semanas. É a cadência de revisão do mapa de hipóteses, e cada fatia vertical precisa caber em uma iteração.
-- **Ciclo**: período orçado que termina na Fase 5. Tipicamente é o épico de PoC, o épico de MVP (com 2 a 4 iterações) ou um conjunto de Features. O orçamento da Fase 0 é dividido por ciclo.
+- **Sprint**: período fixo, definido e confirmado por projeto na Fase 0 (Enquadramento), nunca estimado pela automação. É a cadência de revisão do mapa de hipóteses, e cada fatia vertical precisa caber em um sprint.
+- **Ciclo**: período orçado que termina na Fase 5. Tipicamente é o épico de PoC, o épico de MVP (com vários sprints) ou um conjunto de Features. O orçamento da Fase 0 é dividido por ciclo.
 - **Decisor**: pessoa nomeada na Fase 0, com poder de veto, responsável pelas decisões da Fase 5.
 
 ---
@@ -112,7 +112,8 @@ Antes de qualquer Discovery, é preciso definir o projeto: o que está em jogo, 
 4. Nomear o **decisor** do projeto. Deve ser uma pessoa, e não um comitê. Responder: *"quem pode encerrar o projeto?"*
 5. Definir o orçamento (tempo e dinheiro) e dividi-lo por ciclo.
 6. Definir o limite de duração do épico de PoC e o do épico de MVP. Como referência: 8 semanas ao todo, sendo 2 para o PoC e o restante para o MVP, ajustáveis.
-7. Registrar as restrições conhecidas.
+7. Definir a duração fixa do sprint (cadência de revisão do mapa de hipóteses; toda fatia vertical deve caber nele). Como referência: 1 a 4 semanas, ajustável.
+8. Registrar as restrições conhecidas.
 
 **Saídas**
 
@@ -162,7 +163,7 @@ O Lean Canvas mistura tipos de sentença (afirmações sobre o mundo, decisões,
 **Regras**
 
 - **Negócio já validado**: não há atalho. O Discovery é o mesmo, só fica rápido porque grande parte do Canvas já tem evidência. Evidência de nível 2 perde o status se o contexto mudou (novo segmento, novo mercado, nova versão do produto).
-- **Discovery contínuo**: o mapa de hipóteses é revisto ao fim de cada iteração, de 2 a 4 semanas. Nesse intervalo, a equipe pode validar hipóteses e subir o nível de evidência por qualquer meio: entrevistas, workshops, prototipagem, mocks, testes de uso, análise de dados ou outro que fizer sentido. O que vale é o nível de evidência que o resultado atinge:
+- **Discovery contínuo**: o mapa de hipóteses é revisto ao fim de cada sprint, na duração fixa definida pelo projeto. Nesse intervalo, a equipe pode validar hipóteses e subir o nível de evidência por qualquer meio: entrevistas, workshops, prototipagem, mocks, testes de uso, análise de dados ou outro que fizer sentido. O que vale é o nível de evidência que o resultado atinge:
   - Evidência de **nível 1** só reclassifica a importância ou a confiança em uma hipótese, e nunca a transforma em fato.
   - Evidência de **nível 2** transforma a hipótese em fato (ou a refuta), venha de onde vier (MVP, PoC, protótipo medido ou outro meio), desde que respeite o critério de sucesso e de falha definido de antemão.
   - Todo resultado é registrado na lista de hipóteses, junto ao item, com o método usado, a data, o contexto e o nível alcançado.
@@ -192,7 +193,7 @@ Cada épico registra **quais hipóteses está validando**. O trabalho em si, ou 
 
 **Regra de roteamento**
 
-- **Discovery contínuo**: recebe as hipóteses, de qualquer classe e importância, que podem ser validadas por pesquisa, com pessoas (entrevistas, workshops, protótipos, mocks) ou documental (levantamento de alternativas, benchmarks, dados existentes), sem construir o produto. Adoção costuma exigir o uso real do produto e, por isso, tende a ir para o MVP; só vai para cá se um protótipo ou mock puder medir o uso. Não têm épico: seguem na lista de hipóteses, conduzidas em paralelo ao MVP (em geral pela equipe de design) e revistas a cada iteração. A decisão de enviar uma hipótese para cá é humana, com o motivo registrado. As hipóteses de factibilidade técnica de importância alta continuam indo para o épico de PoC.
+- **Discovery contínuo**: recebe as hipóteses, de qualquer classe e importância, que podem ser validadas por pesquisa, com pessoas (entrevistas, workshops, protótipos, mocks) ou documental (levantamento de alternativas, benchmarks, dados existentes), sem construir o produto. Adoção costuma exigir o uso real do produto e, por isso, tende a ir para o MVP; só vai para cá se um protótipo ou mock puder medir o uso. Não têm épico: seguem na lista de hipóteses, conduzidas em paralelo ao MVP (em geral pela equipe de design) e revistas a cada sprint. A decisão de enviar uma hipótese para cá é humana, com o motivo registrado. As hipóteses de factibilidade técnica de importância alta continuam indo para o épico de PoC.
 - **PoC**: recebe as hipóteses de factibilidade técnica com importância alta e evidência insuficiente, ou seja, de nível 0 ou de nível 1 que a equipe julgue insuficiente. Se a evidência de nível 1 for sólida (por exemplo, benchmarks, documentação confiável ou experiência prévia equivalente), a hipótese dispensa o PoC e é validada pela própria construção do MVP. Em ambos os casos, a decisão e o motivo são registrados. Se nenhuma hipótese precisar de PoC, o épico de PoC não existe.
 - **MVP**: recebe as hipóteses de desejabilidade, adoção e viabilidade com importância alta e sem dependência aberta, e que precisam do produto construído para serem medidas. O épico de MVP só começa depois que o épico de PoC dele fechou.
 - **Feature**: recebe as hipóteses de importância baixa que exigem construção ou medição do produto, e as que dependem de o MVP ter sido validado antes. As hipóteses de factibilidade técnica que caírem aqui têm um épico de PoC da própria Feature, referenciado a ela.
@@ -234,9 +235,9 @@ As hipóteses geradas na Fase 1 estão relacionadas aos épicos, e o épico guar
 
 **Ponto de chegada.** Fatiar é partir de um ponto de chegada conhecido (os cenários finais observáveis que fazem o critério de sucesso passar, e os elementos de cada um) e ir de trás para a frente: a última fatia coincide com ele e as anteriores são os caminhos mais simples até ele. Se não dá para listá-lo sem inventar nada, a Fase 3 cria primeiro um spike que o produz e só depois, em nova rodada, cria as fatias. Vale para os experimentos do PoC e para as stories do MVP e das Features.
 
-Toda fatia deve ser **rapidamente testável** e **caber dentro de uma iteração**. Se uma fatia não puder ser testada logo ao ser concluída, ou se for grande demais para a iteração, é preciso dividi-la. Cada fatia deixa a solução utilizável e mede algo. Deve estar claro quais validações o MVP precisa responder.
+Toda fatia deve ser **rapidamente testável** e **caber dentro de um sprint**. Se uma fatia não puder ser testada logo ao ser concluída, ou se for grande demais para o sprint, é preciso dividi-la. Cada fatia deixa a solução utilizável e mede algo. Deve estar claro quais validações o MVP precisa responder.
 
-**Construção das Features.** Os épicos de Feature, que reúnem as hipóteses de menor importância ou que dependem de o MVP ter sido validado, seguem **a mesma metodologia do MVP**. Suas stories também são fatias verticais, rapidamente testáveis e dentro de uma iteração, cada uma apontando para a hipótese da Feature que ela permite medir. Cada Feature é uma extensão da solução já validada: a primeira fatia atravessa todas as camadas da Feature, usando o que o MVP já construiu, e as seguintes aumentam em complexidade e em cenários. Uma Feature só começa depois que as hipóteses das quais ela depende foram validadas. Se uma Feature tiver hipóteses de factibilidade técnica, ela tem o seu próprio épico de PoC, que referencia a Feature.
+**Construção das Features.** Os épicos de Feature, que reúnem as hipóteses de menor importância ou que dependem de o MVP ter sido validado, seguem **a mesma metodologia do MVP**. Suas stories também são fatias verticais, rapidamente testáveis e dentro de um sprint, cada uma apontando para a hipótese da Feature que ela permite medir. Cada Feature é uma extensão da solução já validada: a primeira fatia atravessa todas as camadas da Feature, usando o que o MVP já construiu, e as seguintes aumentam em complexidade e em cenários. Uma Feature só começa depois que as hipóteses das quais ela depende foram validadas. Se uma Feature tiver hipóteses de factibilidade técnica, ela tem o seu próprio épico de PoC, que referencia a Feature.
 
 **Entradas**
 
@@ -254,7 +255,7 @@ Toda fatia deve ser **rapidamente testável** e **caber dentro de uma iteração
 
 - **Card criado:** em `Backlog`, com tipo, título, hipóteses (ou o card que habilita ou afeta) e o épico pai. O detalhamento é feito na Fase 4.
 - **Experimento do PoC:** é uma fatia vertical da abordagem escolhida, com a pergunta que responde e a hipótese que contribui para validar.
-- **Story de construção (MVP ou Feature):** deve ser uma fatia vertical, rapidamente testável e caber dentro de uma iteração, apontar para uma hipótese e deixar a solução utilizável. Story sem hipótese fica fora do escopo do épico.
+- **Story de construção (MVP ou Feature):** deve ser uma fatia vertical, rapidamente testável e caber dentro de um sprint, apontar para uma hipótese e deixar a solução utilizável. Story sem hipótese fica fora do escopo do épico.
 
 **Critério de conclusão**
 

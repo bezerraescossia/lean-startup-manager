@@ -85,7 +85,7 @@ Nenhum. Esta fase só produz artefatos. Os cards nascem nas Fases 2 e 3 e refere
 Cada hipótese tem classe, importância, nível de evidência, critério de sucesso e de falha, e dependências. Verificável pelo validador de fase.
 
 ## Regras contínuas (Discovery contínuo)
-- Mapa revisto ao fim de cada iteração (2 a 4 semanas): skill `revisar-mapa`.
+- Mapa revisto ao fim de cada sprint (duração fixa do Enquadramento): skill `revisar-mapa`.
 - Nível 1 só reclassifica importância ou confiança; nunca transforma a hipótese em fato.
 - Nível 2 transforma a hipótese em fato (ou a refuta), desde que respeite critérios definidos de antemão.
 - Premissa refutada: dependentes voltam para "Em revisão", sem descarte.

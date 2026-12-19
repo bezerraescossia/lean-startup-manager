@@ -31,7 +31,7 @@ Localizar os cards de épico (`backends.md`). **Só se cria card em épico com `
 - **Épico de Feature:** as hipóteses de que ela depende (`depende_de` na Lista) precisam estar validadas e o épico de PoC dela, se houver, `Closed`; senão, parar e avisar.
 - Se o usuário não indicar o épico, listar os que estão em `Elaboration` e perguntar.
 
-Ler do ciclo (Enquadramento) o `escopo`: com `apenas_factibilidade`, só o épico de PoC roda; não criar cards de MVP nem de Feature (construção).
+Ler do ciclo (Enquadramento) o `escopo`: com `apenas_poc`, só o épico de PoC roda; não criar cards de MVP nem de Feature (construção).
 
 ## 3. Descobrir onde retomar
 O estado vem dos artefatos e cards existentes, não de memória. Localizar os cards do épico, o PoC Canvas ou o MVP Canvas e o artefato Propostas de abordagens. Dizer ao usuário o que já existe. Nunca recriar o que existe, nunca apagar cards; criar só o que falta (por exemplo, novas fatias do PoC). Em dúvida, perguntar.
@@ -59,7 +59,7 @@ Apresentar a lista e **pedir confirmação** antes de criar qualquer card.
 
 **Passo 6: MVP Canvas (épico de MVP ou de Feature).** Só com o épico de PoC fechado (ou dispensado, com motivo e decisão humana), preencher as seções 6 a 11 do `mvp-canvas.md`: resumo do PoC (do PoC Canvas e da Lista, sem reinterpretar o nível), abordagem técnica (copiada da **decisão do PoC Canvas**), primeira fatia vertical, fatias seguintes e ajustes. Isso altera um documento `Confirmado`: ele volta a `Rascunho`, registrar no Histórico, e **só um humano o confirma**.
 
-**Passo 7: Stories (épico de MVP ou de Feature).** Escrever como **fatias verticais**, da mais simples à mais complexa, depois da confirmação do passo 6: a primeira é a menor que atravessa todas as camadas; cada story tem `hipoteses` (as que permite medir) e `fatia`; cabe em uma iteração, é rapidamente testável e deixa a solução utilizável; story grande demais ou não testável logo é dividida. Em Feature, a primeira fatia usa o que o MVP já construiu. Pedir confirmação da lista antes de criar. **Só o título, o tipo e as hipóteses**: o EARS e os critérios são da elaboração (Fase 4).
+**Passo 7: Stories (épico de MVP ou de Feature).** Escrever como **fatias verticais**, da mais simples à mais complexa, depois da confirmação do passo 6: a primeira é a menor que atravessa todas as camadas; cada story tem `hipoteses` (as que permite medir) e `fatia`; cabe em um sprint, é rapidamente testável e deixa a solução utilizável; story grande demais ou não testável logo é dividida. Em Feature, a primeira fatia usa o que o MVP já construiu. Pedir confirmação da lista antes de criar. **Só o título, o tipo e as hipóteses**: o EARS e os critérios são da elaboração (Fase 4).
 
 **Passo 8: Bloquear.** Pôr a label `blocked` nos cards que dependem de algo ainda não decidido.
 

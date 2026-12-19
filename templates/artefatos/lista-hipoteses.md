@@ -2,8 +2,8 @@
 
 **Tipo:** registro vivo (`specs/transversal/ciclo-de-vida.md`): sem status de documento; cada item tem status e histórico próprios.
 
-**Título:** `<Projeto> — Lista de hipóteses`
-**Natureza:** artefato-fonte das hipóteses (ADR 0002). Editado e revisado a cada iteração. Campos em `schemas/hipotese.md`.
+**Título:** `Lista de hipóteses`
+**Natureza:** artefato-fonte das hipóteses (ADR 0002). Editado e revisado a cada sprint. Campos em `schemas/hipotese.md`.
 **Cabeçalho:** data da última revisão, ciclo, contagem por status.
 
 ## Matriz de evidência x importância
@@ -14,7 +14,7 @@ Seção **gerada** a partir dos itens abaixo (nunca editada à mão), regenerada
 | **Importância alta** | Testar primeiro | Candidatas ao MVP/PoC | Resolvidas |
 | **Importância baixa** | Candidatas a Feature | Monitorar | Resolvidas |
 
-Formato: só a tabela 2x2, igual nos dois backends (ADR 0007). Snapshot por iteração no histórico da Lista.
+Formato: só a tabela 2x2, igual nos dois backends (ADR 0007). Snapshot por sprint no histórico da Lista.
 
 ## Tabela resumo
 | ID | Enunciado | Classe | Importância | Nível | Status | Depende de |

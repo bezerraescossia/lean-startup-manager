@@ -1,7 +1,7 @@
 # Template de artefato: MVP Canvas
 
 **Tipo:** documento (`specs/transversal/ciclo-de-vida.md`): `Rascunho` | `Confirmado`; metadados comuns no topo.
-**Título da página:** `<Projeto> — MVP Canvas`
+**Título da página:** `MVP Canvas`
 **Natureza:** uma página, escrita na Fase 2 **antes** de qualquer construção: o que o MVP precisa provar. É **um só documento**: a Fase 3 o completa com as seções 6 a 11, depois que o épico de PoC que o destrava fechou e a abordagem foi decidida (Fase 4). O Histórico registra cada versão; completar um documento `Confirmado` o devolve a `Rascunho` até nova confirmação (`ciclo-de-vida.md`).
 
 ## 1. Roteamento das hipóteses
@@ -19,7 +19,7 @@ Uma linha por hipótese elegível (`specs/transversal/roteamento.md`). Confirmad
 - **Fica de fora:**
 
 ## 4. Duração e orçamento
-Da Fase 0 (Enquadramento): duração máxima, pessoas, dinheiro, limite do épico de PoC (consta no PoC Canvas). Se o ciclo é `apenas_factibilidade`: construção "fora do ciclo <n>", com o motivo.
+Da Fase 0 (Enquadramento): duração máxima, pessoas, dinheiro, limite do épico de PoC (consta no PoC Canvas). Se o ciclo é `apenas_poc`: construção "fora do ciclo <n>", com o motivo.
 
 ## 5. Riscos e dependências abertas
 Premissas fora do épico, riscos técnicos e de prazo, pendências ("sem resposta").
@@ -46,7 +46,7 @@ A menor fatia que atravessa **todas** as camadas da solução, cada componente n
 - **Camadas atravessadas:**
 - **Hipótese que permite medir:**
 - **O que mede / como testar logo ao concluir:**
-- **Cabe na iteração:** sim (se não, dividir)
+- **Cabe no sprint:** sim (se não, dividir)
 
 ## 10. Fatias seguintes (esboço) *(Fase 3)*
 Da mais simples para a mais complexa, cada uma com a hipótese que mede. As stories em si são cards.

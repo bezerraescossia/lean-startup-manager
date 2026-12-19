@@ -47,7 +47,7 @@ Seguir a ordem da tabela de `specs/2-epicos.md`.
 - Seção Roteamento: a tabela confirmada, inclusive as Features.
 - Hipóteses do MVP: ID, enunciado (resumo), classe, importância, métrica, critérios de sucesso e de falha **copiados da Lista**, com a data do instantâneo.
 - Escopo (entra e fica de fora): propor a partir do Lean Canvas (Solução, "fora do escopo") e do roteamento; o usuário ajusta. Não inventar.
-- Duração e orçamento: do Enquadramento. Ciclo `apenas_factibilidade`: construção marcada "fora do ciclo n", com o motivo; `limites_mvp` "não aplicável" se for o caso. Duração máxima do épico dentro do ciclo, nunca presumida.
+- Duração e orçamento: do Enquadramento. Ciclo `apenas_poc`: construção marcada "fora do ciclo n", com o motivo; `limites_mvp` "não aplicável" se for o caso. Duração máxima do épico dentro do ciclo, nunca presumida.
 - Riscos e dependências abertas: das hipóteses, da Revisão externa do Canvas e do que ficou "sem resposta".
 - Seções 6 a 11 em branco (preenchidas na Fase 3, depois que o épico de PoC fechar).
 - Gravar como `Rascunho`. **Só um humano confirma**: perguntar quem confirma (nome) e registrar `confirmado_por`, `confirmado_em` e a linha no Histórico (`ciclo-de-vida.md`).
@@ -59,7 +59,7 @@ Seguir a ordem da tabela de `specs/2-epicos.md`.
 A Fase 2 só cria épicos em `Backlog`. Quem move para `Elaboration` é um humano, com `revisado_por` e `revisado_em` (`schemas/epico.md`); isso é feito fora desta skill.
 
 ## 5. Validar
-Aplicar as validações de `specs/2-epicos.md` e as regras de `schemas/epico.md`: cada hipótese elegível em exatamente um épico, toda hipótese `alta` com épico ou no Discovery contínuo, destinos conforme a regra (desvios com motivo e confirmação), `hipoteses` ≥ 1 com IDs existentes, duração e ciclo presentes, um único MVP, ciclo `apenas_factibilidade` coerente. Corrigir ou perguntar; não declarar concluída com falhas. Ao fim, acionar o agente `validador-de-fase` para a fase 2 e relatar o resultado; a fase só é concluída se o relatório for `CONCLUÍDA`. 
+Aplicar as validações de `specs/2-epicos.md` e as regras de `schemas/epico.md`: cada hipótese elegível em exatamente um épico, toda hipótese `alta` com épico ou no Discovery contínuo, destinos conforme a regra (desvios com motivo e confirmação), `hipoteses` ≥ 1 com IDs existentes, duração e ciclo presentes, um único MVP, ciclo `apenas_poc` coerente. Corrigir ou perguntar; não declarar concluída com falhas. Ao fim, acionar o agente `validador-de-fase` para a fase 2 e relatar o resultado; a fase só é concluída se o relatório for `CONCLUÍDA`. 
 
 ## 6. Encerrar
 Informar contra o **critério de conclusão**: toda hipótese de importância alta tem épico de destino ou foi ao Discovery contínuo, cada épico tem duração máxima e os Canvas (de PoC e de MVP) estão escritos e confirmados. Listar o que faltou, o que ficou "sem resposta" e os épicos em `Backlog` aguardando a decisão humana de ir a `Elaboration` (Fase 3).

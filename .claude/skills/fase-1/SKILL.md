@@ -55,7 +55,7 @@ Seguir a ordem da tabela de `specs/1-discovery.md`.
 Aplicar as validações de `specs/1-discovery.md` e as regras de `schemas/hipotese.md` e `schemas/evidencia.md`: critérios presentes, uma classe, importância herdada, dependências sem ciclo, nível coerente com a evidência. Corrigir ou perguntar; não declarar a fase concluída com falhas. **Checkpoints:** ao fim dos passos 2 e 3, e ao fim do passo 8, acionar o `validador-de-fase` com `ate_passo = N` e relatar ao usuário antes de seguir. Ao fim da fase, acionar o agente `validador-de-fase` (fase 1, sem `ate_passo`) para uma verificação independente; a fase só é declarada concluída se o relatório dele for `CONCLUÍDA`.
 
 ## 6. Encerrar
-Informar contra o **critério de conclusão**: cada hipótese tem classe, importância, nível, critério de sucesso e de falha, e dependências. Listar o que faltou, os itens não confirmados e os "sem resposta". Concluída a fase, lembrar que a revisão do mapa a cada iteração (2 a 4 semanas) é feita pela skill `revisar-mapa`.
+Informar contra o **critério de conclusão**: cada hipótese tem classe, importância, nível, critério de sucesso e de falha, e dependências. Listar o que faltou, os itens não confirmados e os "sem resposta". Concluída a fase, lembrar que a revisão do mapa a cada sprint (duração fixa do Enquadramento) é feita pela skill `revisar-mapa`.
 
 ## Nunca
 - Elevar um nível sem apontar a observação que o sustenta.
