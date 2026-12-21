@@ -9,18 +9,24 @@ Fonte humana: METHODOLOGY.md, seção "Fase 4: Execução". Os cards vêm da Fas
 |---|---|---|
 | `Backlog` | Nada. Ponto de partida; o card espera um humano movê-lo. | |
 | `Elaboration` | Detalha o card conforme o tipo: **story em EARS**; **experiment**: entradas de teste, critérios de comparação e resultado esperado, **antes** de executar, registrados no PoC Canvas (seção 9); **spike, enabler e bug**: template próprio de cada tipo. | *specify* |
-| `Plan` | Escreve o plano de execução, com tasks específicas, passo a passo. | *plan* |
+| `Plan` | Escreve o plano de execução, com tasks específicas, passo a passo (regras em "Como cada estado é preenchido"). | *plan* |
 | `Ready for Implementation` | Nada. Buffer em que o time vê os cards disponíveis. | |
 | `Implementation` | Apoia a execução: conduz o que a automação pode fazer e registra o que o time informa. | *implement* |
 | `Testing` | Apoia o teste e a conferência contra os critérios. | |
 | `Closed` | Confere o registro de resultado e a evidência (inclusive de falha, no descarte). | |
 
-## Spike (os demais tipos seguem a definir)
-- **`Elaboration`:** a automação preenche `pergunta`, `saida_esperada` (o que o spike entrega, com fonte), `criterio_de_fechamento`, `timebox` (duração e pessoas, informado pelo humano e nunca acima da duração restante do épico) e `fontes` a consultar (`F-nnn`, Lista, PoC Canvas). O que não tem suporte fica "a definir" e vira pergunta ao humano.
-- **`Plan`:** tasks numeradas na Description do card, cada uma com ação, entrada, saída verificável e quem executa (`automação` ou `humano`).
-- **`Implementation`:** a automação executa só as tasks `automação` (ler fontes, pesquisar na web com termos genéricos, redigir rascunho) e registra os `achados` com fonte e nível; nas tasks `humano`, acompanha e registra o que for informado.
-- **`Testing`:** a automação confere a saída contra o `criterio_de_fechamento` e lista o que falta.
-- **`Closed`:** a saída é registrada onde o card a destina: no artefato que a pediu (ver Regras), que volta a `Rascunho` para confirmação humana, ou como evidência no item da Lista da hipótese afetada (`schemas/evidencia.md`; documentação ou levantamento sem execução é nível 1). A automação nunca marca `Validada` ou `Refutada`.
+## Como cada estado é preenchido
+O conteúdo de cada estado, por tipo de card, está no template do tipo (`templates/cards/`). Aqui ficam só as regras comuns a todos os tipos.
+- **`Elaboration`:** a automação preenche os campos que o template do tipo pede para esse estado. O que não tem suporte fica "a definir" e vira pergunta ao humano. Valor que só o humano dá (por exemplo, `timebox`) nunca é presumido.
+- **`Plan`:**
+  - Cada task tem número, `acao`, `entrada`, `saida` verificável, `executor` (`automação` ou `humano`) e `depende_de`, sem ciclos.
+  - Cada critério de fechamento do tipo é coberto por ao menos uma task, e toda task aponta o que serve.
+  - A última task confere a saída e a registra onde o card a destina.
+  - A automação pede ao humano a duração de cada task `humano` e avisa se a soma passar do `timebox`; nunca estima nem presume.
+  - O plano só é gravado com a confirmação do humano.
+- **`Implementation`:** a automação executa só as tasks `automação` e registra o que o humano informa nas tasks `humano`. Nunca inventa dado, fonte ou número.
+- **`Testing`:** a automação confere a saída contra os critérios do template do tipo e lista o que falta.
+- **`Closed`:** a automação confere que o resultado está registrado onde o template do tipo destina. Nunca marca `Validada` ou `Refutada`.
 
 ## Épicos
 `Elaboration`: preparado, com os cards criados. `Implementation`: cards em trabalho. `Closed`: todos os cards concluíram ou o épico foi descartado (com a evidência da falha). O épico de PoC fecha com a decisão da abordagem (PoC Canvas) e só então o MVP ou a Feature que ele destrava pode sair de `Backlog`. Toda transição é humana (campo `revisoes` e `responsavel`, ADR 0034).
@@ -47,7 +53,7 @@ Os da Fase 3; esta fase não cria cards novos de épico, exceto `bug` e `enabler
 
 ## Validações
 - Cada transição de estado de card tem registro de quem a fez (humano).
-- Card em `Plan` tem tasks; em `Implementation` ou depois, tem plano; em `Closed`, tem resultado registrado e a hipótese afetada.
+- Card em `Plan` tem tasks com todos os campos, sem ciclo em `depende_de`, com cada critério de fechamento coberto e a soma das durações dentro do `timebox`; em `Implementation` ou depois, tem plano; em cada estado, tem o que o template do tipo pede para ele; em `Closed`, tem resultado registrado e a hipótese afetada.
 - Nenhuma hipótese `Validada` ou `Refutada` sem evidência de nível 2 conforme o critério e confirmação humana.
 - Alternativas de PoC compararam entradas e critérios iguais, e a escolha tem motivo e confirmação humana no PoC Canvas.
 - Falha no MVP sem aprovação de seguir a Fase 5 é inconsistente.
@@ -59,7 +65,7 @@ Cada épico (PoC, MVP ou Feature) tem os resultados registrados para cada hipót
 Toda transição de estado; o resultado de cada PoC; a escolha da abordagem; o veredito de qualquer hipótese.
 
 ## Em aberto
-- Formato das tasks do `Plan` e do detalhamento (`Elaboration`) dos tipos `experiment`, `story`, `enabler` e `bug` (o do `spike` está acima).
+- Seções por estado dos templates de `experiment`, `story`, `enabler` e `bug` (o do `spike` já as tem).
 - Se `bug` e `enabler` descobertos na execução podem ser criados nesta fase ou só na Fase 3.
-- O que a automação pode de fato executar em `Implementation` nos tipos que não são `spike` (a execução é do time).
+- O que a automação pode de fato executar em `Implementation` nos tipos que não têm seções por estado no template (a execução é do time).
 - Skill `fase-4` além do spike e validador da fase.
