@@ -5,7 +5,7 @@ Campos comuns dos cards de trabalho da Fase 3: `story`, `experiment`, `spike`, `
 | Campo | Tipo | Obrigatório | Regra |
 |---|---|---|---|
 | `id` | texto | sim | Prefixo por tipo (`config/local.yml`); no Jira, a chave do issue. |
-| `tipo` | enum | sim | `story` \| `experiment` \| `spike` \| `enabler` \| `bug` |
+| `tipo` | enum | sim | `story` \| `experiment` \| `spike` \| `enabler` \| `bug` \| `task` (subtarefa do `Plan`, ADR 0038) |
 | `titulo` | texto | sim | |
 | `epico` | ID | sim | Épico pai (`E-<nnn>`), que deve estar em `Elaboration` na criação. |
 | `status` | enum | sim | `Backlog` \| `Elaboration` \| `Plan` \| `Ready for Implementation` \| `Implementation` \| `Testing` \| `Closed`. Inicial: `Backlog`. |
@@ -15,7 +15,8 @@ Campos comuns dos cards de trabalho da Fase 3: `story`, `experiment`, `spike`, `
 | `depende_de[]` | lista de IDs | não | Outros cards; sem ciclos. |
 | `produz` | enum | só em `spike`, opcional | `ponto_de_chegada`: o spike que produz o ponto de chegada exigido para fatiar (`specs/3-stories.md`). |
 | `habilita` / `afeta` | ID | `enabler` / `bug` | Card que o enabler habilita ou o bug afeta (no lugar de `hipoteses`). |
-| `saida_esperada`, `criterio_de_fechamento`, `fontes[]`, `timebox` | texto, texto, lista de referências, duração e pessoas | `spike`, a partir de `Elaboration` | Preenchidos na elaboração (`templates/cards/spike.md`); `timebox` informado pelo humano e nunca acima da duração restante do épico. |
+| `saida_esperada`, `criterio_de_fechamento`, `fontes[]` | texto, texto, lista de referências | `spike`, a partir de `Elaboration` | Preenchidos na elaboração (`templates/cards/spike.md`). |
+| `timebox` | duração e pessoas | não | Opcional, preenchido pelo humano no card (ADR 0037); a automação não o pergunta nem o preenche. |
 | `abordagem`, `poc_canvas`, `fatia` | texto, referência, inteiro | `experiment` com label `PoC` | Abordagem `A<n>` testada, referência ao PoC Canvas do épico e número da fatia (seção 8 do PoC Canvas). |
 
 ## Regras
@@ -23,7 +24,8 @@ Campos comuns dos cards de trabalho da Fase 3: `story`, `experiment`, `spike`, `
 1. Card em épico que não está em `Elaboration` na criação: inválido.
 2. `blocked` não altera `status`. Descarte: `Closed`, com a evidência da falha registrada como evidência no item da Lista afetado (`schemas/evidencia.md`).
 3. `label PoC` só em `experiment`.
-4. A passagem de estado exige o que o estado pede: `Elaboration` (detalhamento do tipo), `Plan` (tasks passo a passo), `Closed` (resultado registrado). O conteúdo de cada estado, por tipo, está no template do tipo (`templates/cards/`; regras comuns em `specs/4-execucao.md`). Hoje só o `spike` o define; os demais a definir.
+4. A passagem de estado exige o que o estado pede: `Elaboration` (detalhamento do tipo), `Plan` (tasks passo a passo, como subtarefas do card), `Closed` (resultado registrado). O conteúdo de cada estado, por tipo, está no template do tipo (`templates/cards/`; regras comuns em `specs/4-execucao.md`). Hoje só o `spike` o define; os demais a definir.
+4a. **`task` (ADR 0038):** filha de um card que não é épico, criada só em card em `Plan`. `titulo` = número da task e `acao` (por exemplo, "T1: ..."); `entrada` e `saida` verificável; `executor` (`automação` ou `humano`; no Jira, `automação` = label `automacao`, `humano` sem label, com o responsável escolhido pelo humano); `depende_de` = outras tasks do mesmo card pelo número, sem ciclos. Não tem `hipoteses` (herda as do pai). `status` segue o workflow de subtarefa do backend, não definido aqui; toda transição é humana.
 5. Veredito de hipótese (`Validada`/`Refutada`) nunca é decidido pelo card nem pela automação; é do item da Lista, com confirmação humana.
 
 ## Em aberto

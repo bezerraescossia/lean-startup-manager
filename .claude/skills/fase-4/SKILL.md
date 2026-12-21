@@ -20,9 +20,9 @@ Ler o card e o épico pai (estado, `revisoes`, `responsavel`, duração máxima 
 
 ## 3. Agir conforme o estado
 Seguir a seção do estado no template do tipo e as regras comuns da spec:
-- **`Elaboration`:** preencher os campos que o template pede, a partir do card, da Lista, dos Canvas e das fontes (`F-nnn` e trecho). O que não tem suporte fica "a definir" e vira pergunta. Valor que só o humano dá (por exemplo, `timebox`) é perguntado, nunca presumido, e nunca passa da duração restante do épico. Mostrar e, com a confirmação, gravar na Description do card.
-- **`Plan`:** escrever as tasks (número, `acao`, `entrada`, `saida`, `executor`, `depende_de`), cobrindo cada critério de fechamento, com a última task conferindo a saída e registrando-a no destino. Pedir ao humano a duração de cada task `humano` e avisar se a soma passar do `timebox`; nunca estimar. Não inventar tasks. Mostrar e, com a confirmação, gravar.
-- **`Implementation`:** executar só as tasks `automação`; nas tasks `humano`, acompanhar e registrar o que o usuário informar. Nunca inventar dado, fonte, número ou prazo; lacuna vira pergunta.
+- **`Elaboration`:** preencher os campos que o template pede, a partir do card, da Lista, dos Canvas e das fontes (`F-nnn` e trecho). O que não tem suporte fica "a definir" e vira pergunta. Mostrar e, com a confirmação, gravar na Description do card.
+- **`Plan`:** escrever as tasks, que viram subtarefas do card (tipo `task`; no Jira, Subtarefa; título "T<n>: <acao>"; `entrada`, `saida` e `depende_de` pelo número na descrição; `executor` automação = label `automacao`), nunca na Description do card (ADR 0038). Cada task tem (número, `acao`, `entrada`, `saida`, `executor`, `depende_de`), cobrindo cada critério de fechamento, com a última task conferindo a saída e registrando-a no destino. Não perguntar nem estimar duração de task nem `timebox` (opcionais e do humano, no card); se constarem, avisar quando a soma passar do `timebox`. Não inventar tasks. Mostrar e, com a confirmação, gravar.
+- **`Implementation`:** executar só as subtarefas `automação` e registrar o resultado nelas; nas `humano`, acompanhar e registrar o que o usuário informar. Quem as conclui é o humano. Nunca inventar dado, fonte, número ou prazo; lacuna vira pergunta.
 - **`Testing`:** conferir a saída contra os critérios do template e listar o que falta.
 - **`Closed`:** conferir que o resultado está registrado onde o template destina; se o destino é um artefato confirmado, ele volta a `Rascunho` (anotar no Histórico) e pede a confirmação humana; se o resultado libera uma rodada da Fase 3, lembrar de `/fase-3 <slug>`.
 
@@ -33,7 +33,7 @@ Escrita no Confluence ou Jira é ação externa: **confirmar antes** (AGENTS.md)
 - Mover card ou épico de estado.
 - Marcar hipótese `Validada` ou `Refutada`, ou elevar nível sem observação.
 - Confirmar documento por conta própria.
-- Presumir `timebox`, duração de task, cenário, elemento, número, critério ou fonte.
+- Perguntar, preencher ou estimar `timebox` ou duração de task; presumir cenário, elemento, número, critério ou fonte.
 - Enviar a pesquisas externas nome de projeto, de pessoas ou clientes, ou texto das fontes.
 - Trabalhar tipo ou estado que o template ainda não define.
 - Criar contêineres, apagar artefatos ou cards, ou alterar fontes.

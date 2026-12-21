@@ -18,6 +18,6 @@ confluence:
     pai_esperado: pasta_artefatos  # dentro da pagina_raiz; artefato novo é criado como filho direto dela (ADR 0020)
 
 jira:
-  issue_types: {Epic, Bug, Story, Enabler, Experiment, Spike, Subtarefa} # epico_poc, epico_mvp, epico_feature, story, experiment, spike, enabler, bug (hipótese não é card; PoC é label de experiment)
+  issue_types: {Epic, Bug, Story, Enabler, Experiment, Spike, Subtarefa} # epico_poc, epico_mvp, epico_feature, story, experiment, spike, enabler, bug, task (= Subtarefa, ADR 0038) (hipótese não é card; PoC é label de experiment)
   status: {Backlog, Elaboration, Plan, Ready for implementation, Implementation, UAT, Closed}      # workflow por issue type
-  campos: {Description, Revisões, Responsável}      # Description: IDs das hipóteses que o card valida; Revisões (caixas: Backlog, Elaboration, Implementation) = `revisoes` do épico; Responsável (assignee) = `responsavel` (ADR 0034)
+  campos: {Description, Revisões, Responsável, Resposta}      # Description: IDs das hipóteses que o card valida; Revisões (caixas: Backlog, Elaboration, Implementation) = `revisoes` do épico; Responsável (assignee) = `responsavel` (ADR 0034)

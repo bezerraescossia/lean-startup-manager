@@ -27,6 +27,7 @@ cards:
     spike: "SP-{nnn}"
     enabler: "EN-{nnn}"
     bug: "B-{nnn}"
+    task: "{id-do-card}-T{n}"   # subtarefa do Plan (ADR 0038): entrada, saida e executor na descrição
   frontmatter_minimo: [id, tipo, titulo, status, hipoteses]   # `hipoteses` = IDs H-nnn (ADR 0002)
   # Épicos (schemas/epico.md): além do mínimo, `ciclo`, `duracao_maxima`, `revisoes`, `responsavel`, `valida_para` (só PoC, se há MVP ou Feature no escopo), `poc_canvas` (só PoC), `mvp_canvas` (só MVP), `feature_canvas` (só Feature).
   # Campos comuns dos cards que não são épicos: `schemas/card.md`. Workflow no Jira a definir (config/atlassian.yml).

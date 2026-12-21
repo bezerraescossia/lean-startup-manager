@@ -17,14 +17,14 @@ Fonte humana: METHODOLOGY.md, seção "Fase 4: Execução". Os cards vêm da Fas
 
 ## Como cada estado é preenchido
 O conteúdo de cada estado, por tipo de card, está no template do tipo (`templates/cards/`). Aqui ficam só as regras comuns a todos os tipos.
-- **`Elaboration`:** a automação preenche os campos que o template do tipo pede para esse estado. O que não tem suporte fica "a definir" e vira pergunta ao humano. Valor que só o humano dá (por exemplo, `timebox`) nunca é presumido.
+- **`Elaboration`:** a automação preenche os campos que o template do tipo pede para esse estado. O que não tem suporte fica "a definir" e vira pergunta ao humano.
 - **`Plan`:**
-  - Cada task tem número, `acao`, `entrada`, `saida` verificável, `executor` (`automação` ou `humano`) e `depende_de`, sem ciclos.
+  - Cada task é uma subtarefa do card (tipo `task`, `schemas/card.md`) com número, `acao`, `entrada`, `saida` verificável, `executor` (`automação` ou `humano`) e `depende_de`, sem ciclos. O plano não vai para a descrição do card.
   - Cada critério de fechamento do tipo é coberto por ao menos uma task, e toda task aponta o que serve.
   - A última task confere a saída e a registra onde o card a destina.
-  - A automação pede ao humano a duração de cada task `humano` e avisa se a soma passar do `timebox`; nunca estima nem presume.
+  - A duração das tasks `humano` e o `timebox` são opcionais e do humano, informados no card. A automação não os pergunta nem os estima; se constarem, avisa quando a soma das durações passar do `timebox`.
   - O plano só é gravado com a confirmação do humano.
-- **`Implementation`:** a automação executa só as tasks `automação` e registra o que o humano informa nas tasks `humano`. Nunca inventa dado, fonte ou número.
+- **`Implementation`:** a automação executa só as subtarefas `automação` e registra o resultado na própria subtarefa; nas `humano`, registra o que o humano informa. Quem conclui a subtarefa é o humano. Nunca inventa dado, fonte ou número.
 - **`Testing`:** a automação confere a saída contra os critérios do template do tipo e lista o que falta.
 - **`Closed`:** a automação confere que o resultado está registrado onde o template do tipo destina. Nunca marca `Validada` ou `Refutada`.
 
@@ -53,7 +53,7 @@ Os da Fase 3; esta fase não cria cards novos de épico, exceto `bug` e `enabler
 
 ## Validações
 - Cada transição de estado de card tem registro de quem a fez (humano).
-- Card em `Plan` tem tasks com todos os campos, sem ciclo em `depende_de`, com cada critério de fechamento coberto e a soma das durações dentro do `timebox`; em `Implementation` ou depois, tem plano; em cada estado, tem o que o template do tipo pede para ele; em `Closed`, tem resultado registrado e a hipótese afetada.
+- Card em `Plan` tem subtarefas (tasks) com todos os campos, sem ciclo em `depende_de`, com cada critério de fechamento coberto e, se o humano informou `timebox` e durações, a soma das durações dentro do `timebox`; em `Implementation` ou depois, tem plano; em cada estado, tem o que o template do tipo pede para ele; em `Closed`, tem resultado registrado e a hipótese afetada.
 - Nenhuma hipótese `Validada` ou `Refutada` sem evidência de nível 2 conforme o critério e confirmação humana.
 - Alternativas de PoC compararam entradas e critérios iguais, e a escolha tem motivo e confirmação humana no PoC Canvas.
 - Falha no MVP sem aprovação de seguir a Fase 5 é inconsistente.

@@ -10,11 +10,11 @@ Título, tipo, `hipoteses[]` (as que a pesquisa pode ajudar a validar) e, opcion
 - `pergunta`: o que se quer descobrir.
 - `saida_esperada`: o que o spike entrega, com fonte (no `produz: ponto_de_chegada`, a descrita acima).
 - `criterio_de_fechamento`: como se sabe que a saída está completa.
-- `timebox`: duração e pessoas, informados pelo humano; nunca acima da duração restante do épico.
 - `fontes[]`: o que consultar (`F-nnn`, Lista, PoC Canvas).
+- `timebox`: opcional e do humano, informado no card (ADR 0037); a automação não o pergunta nem o preenche.
 
 ## `Plan`
-Tasks conforme a regra comum. Os critérios a cobrir são os do `criterio_de_fechamento`; a última task confere a saída e a registra no destino do `Closed`.
+Tasks como subtarefas do card, conforme a regra comum. Os critérios a cobrir são os do `criterio_de_fechamento`; a última task confere a saída e a registra no destino do `Closed`.
 
 ## `Implementation`
 A automação executa as tasks `automação` do tipo, por exemplo: ler fontes, pesquisar na web com termos genéricos (nunca nome de projeto, de pessoas ou clientes, nem texto das fontes) e redigir rascunho. Registra em `achados` o que foi encontrado, com fonte e o nível de evidência alcançado (documentação ou benchmark sem execução é nível 1). Lacuna vira pergunta ao humano; nunca se inventa cenário, elemento, número ou fonte.
