@@ -29,6 +29,6 @@ A saída é registrada no destino do card:
 - com `produz`, no artefato que a pediu (o `ponto_de_chegada`, na seção do Canvas), cuja linha de fase é desmarcada para nova confirmação humana (ADR 0043);
 - em levantamento, como evidência no item da Lista da hipótese afetada (`schemas/evidencia.md`; nível 1 sem execução).
 
-As subtarefas do plano seguem `schemas/card.md` (regra 4a): estados `Backlog`, `UAT` e `Closed`, com a automação movendo todas (ADR 0039) e abrindo pendências no card pai quando precisa do humano (ADR 0040).
+As subtarefas do plano seguem `schemas/card.md` (regra 4a): estados `Backlog`, `UAT` e `Closed`, com a automação movendo todas (ADR 0039; `Closed` direto sem pendência, `UAT` só na task com `revisao_humana`, ADR 0047) e abrindo pendências no card pai quando precisa do humano (ADR 0040).
 
 _a definir: issue type e workflow no Jira._

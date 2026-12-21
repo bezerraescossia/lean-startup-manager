@@ -30,6 +30,6 @@ Rodar de novo a verificação do `pronto_quando` e listar o que falta.
 ## `Closed`
 O resultado é registrado **só no próprio card**: como ficou, como reproduzir (comandos e versões) e a saída da verificação. **Não** vira evidência na Lista: o enabler não valida hipótese. Ao fechar, os cards que ele bloqueia deixam de ter esse bloqueio; quem os move de estado é um humano.
 
-As subtarefas do plano seguem `schemas/card.md` (regra 4a): estados `Backlog`, `UAT` e `Closed`, movidos pela automação (ADR 0039).
+As subtarefas do plano seguem `schemas/card.md` (regra 4a): estados `Backlog`, `UAT` e `Closed`, movidos pela automação: `Closed` direto quando a saída é verificada sem pendência, `UAT` só na task com `revisao_humana` (ADRs 0039 e 0047).
 
 _a definir: issue type e workflow no Jira._
