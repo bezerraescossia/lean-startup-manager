@@ -2,6 +2,8 @@
 
 Trabalho que habilita outros cards (ambiente, ferramenta, infraestrutura, dado de teste). Campos comuns em `schemas/card.md`; regras comuns de cada estado em `specs/4-execucao.md` ("Como cada estado é preenchido"). Aponta `habilita` (o card) no lugar de `hipoteses`.
 
+No card, os campos aparecem com o rótulo em português normal (`schemas/card.md`, "Rótulos no card", ADR 0046); os identificadores abaixo não mudam.
+
 ## Criação (Fase 3, `Backlog`)
 Título, tipo e `habilita` (o card que ele habilita; os demais ficam nos vínculos "blocks" do Jira).
 

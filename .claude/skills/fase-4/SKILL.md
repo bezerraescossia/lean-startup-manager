@@ -29,6 +29,8 @@ Seguir a seção do estado no template do tipo e as regras comuns da spec:
 - **`Closed`:** conferir que o resultado está registrado onde o template destina; se o destino é um artefato confirmado, ele volta a `Rascunho` (anotar no Histórico) e pede a confirmação humana (num Canvas por fases, desmarca só a linha da fase da seção alterada, ADR 0043); se o resultado libera uma rodada da Fase 3, lembrar de `/fase-3 <slug>`.
 
 ## 4. Gravar
+Ao gravar a descrição do card, usar os **rótulos em português normal** de `schemas/card.md` ("Rótulos no card", ADR 0046), nunca os identificadores em snake case.
+
 Escrita no Confluence ou Jira é ação externa: **confirmar antes** (AGENTS.md). Localizar pelo procedimento do ADR 0006. Local: sem confirmação extra.
 
 ## Nunca

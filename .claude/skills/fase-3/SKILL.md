@@ -64,6 +64,8 @@ Apresentar a lista e **pedir confirmação** antes de criar qualquer card.
 **Passo 8: Bloquear.** Pôr a label `blocked` nos cards que dependem de algo ainda não decidido.
 
 ## 5. Gravar
+Nas descrições dos cards, usar os **rótulos em português normal** de `schemas/card.md` ("Rótulos no card", ADR 0046), nunca os identificadores em snake case.
+
 Criar os cards com `criar` (`backends.md`), a partir dos templates de `templates/cards/`, e os artefatos. Antes de criar, localizar (título exato no Confluence, ADR 0006; arquivo `projects/<slug>/cards/<id>.md` no local); em dúvida, perguntar. Local: sem confirmação extra. Jira: **confirmar antes de escrever**. IDs sequenciais, nunca renumerados.
 
 ## 6. Validar

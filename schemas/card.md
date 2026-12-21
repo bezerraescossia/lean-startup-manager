@@ -21,6 +21,20 @@ Campos comuns dos cards de trabalho da Fase 3: `story`, `experiment`, `spike`, `
 | `timebox` | duração e pessoas | não | Opcional, preenchido pelo humano no card (ADR 0037); a automação não o pergunta nem o preenche. |
 | `abordagem`, `poc_canvas`, `fatia` | texto, referência, inteiro | `experiment` com label `PoC` | Abordagem `A<n>` testada, referência ao PoC Canvas do épico e número da fatia (seção 8 do PoC Canvas). |
 
+## Rótulos no card (ADR 0046)
+Os nomes de campo acima são identificadores. No card (descrição no Jira ou arquivo local), cada campo aparece com o rótulo em português normal, em negrito, seguido de dois-pontos:
+
+| Campo | Rótulo | Campo | Rótulo |
+|---|---|---|---|
+| `o_que_habilita` | O que habilita | `criterio_de_fechamento` | Critério de fechamento |
+| `pronto_quando` | Pronto quando | `produz` | Produz |
+| `restricoes` | Restrições | `abordagem` | Abordagem |
+| `fontes` | Fontes | `poc_canvas` | PoC Canvas |
+| `componente` | Componente | `fatia` | Fatia |
+| `timebox` | Timebox | `hipoteses` | Hipóteses |
+| `pergunta` | Pergunta | `habilita` / `afeta` | Habilita / Afeta |
+| `saida_esperada` | Saída esperada | `observado`, `esperado`, `como_reproduzir`, `severidade` | Observado, Esperado, Como reproduzir, Severidade |
+
 ## Regras
 0. **Toda transição de estado é humana** (decidido pelo usuário). A automação cria o card em `Backlog` e trabalha conforme o estado em que o humano o colocou, sem movê-lo. Exceção: as subtarefas `task`, cujo estado a automação gerencia (regra 4a, ADRs 0039 e 0040).
 1. Card em épico que não está em `Elaboration` na criação: inválido.
