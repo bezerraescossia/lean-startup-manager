@@ -13,6 +13,7 @@ Título, tipo, `hipoteses[]` (as que a pesquisa pode ajudar a validar) e, opcion
 - `saida_esperada`: o que o spike entrega, com fonte (no `produz: ponto_de_chegada`, a descrita acima).
 - `criterio_de_fechamento`: como se sabe que a saída está completa.
 - `fontes[]`: o que consultar (`F-nnn`, Lista, PoC Canvas).
+- `resultado` (ADR 0048): a **resposta à `pergunta`**, preenchida na última task do plano; se o spike escreve código, também o commit.
 - `timebox`: opcional e do humano, informado no card (ADR 0037); a automação não o pergunta nem o preenche.
 
 ## `Plan`

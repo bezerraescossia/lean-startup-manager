@@ -28,6 +28,7 @@ cards:
     enabler: "EN-{nnn}"
     bug: "B-{nnn}"
     task: "{id-do-card}-T{n}"   # subtarefa do Plan (ADR 0038): entrada e saida na descrição; status Backlog, UAT ou Closed (ADR 0039); pendências na seção "Pendências" do arquivo do card pai (ADR 0040); resultados e anotações na seção "Resultados" do arquivo da subtarefa, só com acréscimos (ADR 0041)
+  # Resultado do card (ADR 0048): seção "Resultado" do arquivo do card, preenchida na última task do plano.
   frontmatter_minimo: [id, tipo, titulo, status, hipoteses]   # `hipoteses` = IDs H-nnn (ADR 0002)
   # Épicos (schemas/epico.md): além do mínimo, `ciclo`, `duracao_maxima`, `revisoes`, `responsavel`, `valida_para` (só PoC, se há MVP ou Feature no escopo), `poc_canvas` (só PoC), `mvp_canvas` (só MVP), `feature_canvas` (só Feature).
   # Campos comuns dos cards que não são épicos: `schemas/card.md`. Workflow no Jira a definir (config/atlassian.yml).
