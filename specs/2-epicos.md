@@ -37,7 +37,7 @@ Ordem (ADR 0032): primeiro os cards (1 a 3), depois os Canvas (4 a 6). O épico 
 ## Artefatos
 - PoC Canvas: `templates/artefatos/poc-canvas.md` (`schemas/poc-canvas.md`), um por épico de PoC.
 - Feature Canvas: `templates/artefatos/feature-canvas.md`, um por épico de Feature (ADR 0031); título `Feature Canvas — <nome da Feature>`.
-- MVP Canvas: `templates/artefatos/mvp-canvas.md` (documento: `Rascunho` | `Confirmado`, ciclo de vida em `transversal/ciclo-de-vida.md`). A seção 1 só aponta para a Lista; o destino de cada hipótese não é mantido aqui (ADR 0029).
+- MVP Canvas: `templates/artefatos/mvp-canvas.md` (documento por fases: checklist "Fases" em vez de `status`, ADR 0043; ciclo de vida em `transversal/ciclo-de-vida.md`). A seção 1 só aponta para a Lista; o destino de cada hipótese não é mantido aqui (ADR 0029).
 
 ## Cards
 - Épico de PoC: `templates/cards/epico-poc.md`
@@ -56,7 +56,7 @@ Campos e regras: `schemas/epico.md` (o card de Feature aponta para o Feature Can
 - Cada épico tem `ciclo` com `escopo` igual ao seu tipo (Feature: de mesmo nome do `grupo_feature`) e `duracao_maxima` ≤ `tempo` desse ciclo; não há épico de um tipo sem ciclo no escopo.
 
 ## Critério de conclusão
-Cada destino de épico da Lista tem o épico criado em `Backlog`, cada épico tem uma duração máxima e os Canvas (de PoC, de MVP e de Feature) foram escritos e confirmados. Verificável pelo validador de fase. Um Canvas `Confirmado` que for alterado volta a `Rascunho` (`ciclo-de-vida.md`) e a fase fica não concluída até nova confirmação.
+Cada destino de épico da Lista tem o épico criado em `Backlog`, cada épico tem uma duração máxima e os Canvas (de PoC, de MVP e de Feature) foram escritos e confirmados. Verificável pelo validador de fase. Nos Canvas (PoC, MVP, Feature), "confirmados" quer dizer a linha da Fase 2 marcada; alterar as seções 1 a 5 depois desmarca só essa linha (`ciclo-de-vida.md`, ADR 0043) e a fase fica não concluída até nova confirmação.
 
 ## Em aberto
 (nada que dependa desta fase; o título do PoC Canvas foi resolvido pelo ADR 0032.)

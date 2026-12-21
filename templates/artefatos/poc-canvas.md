@@ -1,8 +1,14 @@
 # Template de artefato: PoC Canvas
 
-**Tipo:** documento (`specs/transversal/ciclo-de-vida.md`): `Rascunho` | `Confirmado`; metadados comuns no topo (`artefato: poc-canvas`, `projeto`, `epico`, `valida_para`, `ciclo`, `status`, `atualizado_em`; quem confirmou e quando ficam no Histórico). Campos em `schemas/poc-canvas.md`.
+**Tipo:** documento por fases (`specs/transversal/ciclo-de-vida.md`, ADR 0043): sem `status`, com a checklist "Fases" no topo; metadados comuns no topo (`artefato: poc-canvas`, `projeto`, `epico`, `valida_para`, `ciclo`, `atualizado_em`; quem confirmou e quando ficam na linha da fase e no Histórico). Campos em `schemas/poc-canvas.md`.
 **Título da página:** `PoC Canvas — <E-nnn>`
-**Natureza:** um por **épico de PoC**, no mesmo padrão do MVP Canvas. Um só documento: criado na **Fase 2** (seções 1 a 5), completado na **Fase 3** (6 a 8: ponto de chegada, abordagens e fatias) e na **Fase 4** (9 a 11). O Histórico registra as versões; completar um documento `Confirmado` o devolve a `Rascunho` até nova confirmação (`ciclo-de-vida.md`).
+**Natureza:** um por **épico de PoC**, no mesmo padrão do MVP Canvas. Um só documento: criado na **Fase 2** (seções 1 a 5), completado na **Fase 3** (6 a 8: ponto de chegada, abordagens e fatias) e na **Fase 4** (9 a 11). O Histórico registra as versões. Completar uma fase não mexe nas linhas das anteriores; alterar uma seção já confirmada desmarca só a linha da fase dela (`ciclo-de-vida.md`).
+
+## Fases
+- [ ] Fase 2: seções 1 a 5
+- [ ] Fase 3: seções 6 a 8
+- [ ] Fase 4: seções 9 a 11
+(Marcar `[x]` e acrescentar ", confirmadas por <nome> em <data>" só quando um humano confirma.)
 
 ## 1. Épico que o PoC destrava
 - **Épico de PoC:** `E-<nnn>`

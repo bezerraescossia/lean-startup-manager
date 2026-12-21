@@ -15,8 +15,8 @@ Fonte humana: METHODOLOGY.md, seção "Fase 3: Stories". A elaboração (detalha
 **A Fase 3 só cria cards de épicos com `status = Elaboration`.** Épico em `Backlog`, `Implementation` ou `Closed` não recebe cards desta fase; a skill para e informa o estado.
 - O épico em `Elaboration` tem `revisoes` com `backlog` e um `responsavel` (decisão humana, `schemas/epico.md`, ADR 0034).
 - **Fatias:** o ponto de chegada está registrado e confirmado por um humano (ou, se o humano pediu investigação, o spike que o produz está criado; ADR 0042).
-- **Épico de PoC:** o PoC Canvas está `Confirmado` (seções 1 a 5). Completar as seções 6 e 7 nesta fase o devolve a `Rascunho` (`ciclo-de-vida.md`); em rodadas seguintes, vale a confirmação das seções 1 a 5 registrada no Histórico e não alterada desde então (o validador confere), e as seções completadas depois são confirmadas por um humano ao fim.
-- **Épico de MVP:** o MVP Canvas está `Confirmado` e o épico de PoC dele, se houver, está `Closed` com a abordagem decidida (`schemas/epico.md`, regra 6).
+- **Épico de PoC:** a linha da Fase 2 do PoC Canvas está marcada (seções 1 a 5 confirmadas; ADR 0043). Completar as seções 6 a 8 nesta fase não mexe nessa linha; a linha da Fase 3 é marcada por um humano ao fim, e alterar depois uma seção de uma fase marcada desmarca só a linha dela (`ciclo-de-vida.md`).
+- **Épico de MVP:** a linha da Fase 2 do MVP Canvas está marcada e o épico de PoC dele, se houver, está `Closed` com a abordagem decidida (`schemas/epico.md`, regra 6).
 - **Épico de Feature:** as hipóteses de que ele depende foram validadas e o épico de PoC dele, se houver, está `Closed`.
 - Cards de construção (MVP e Feature) só se criam em épico `Elaboration` cujo ciclo tem escopo `mvp` ou `feature`; num ciclo de escopo `poc` só o épico de PoC roda (ADR 0030).
 - Todo card nasce em `Backlog`. **A automação nunca move um card de estado**; toda transição é humana (exceção: as subtarefas da Fase 4, que a automação move entre `Backlog`, `UAT` e `Closed`, ADRs 0039 e 0040).
@@ -74,7 +74,7 @@ Definidos em `schemas/card.md` e `schemas/epico.md`, e **operados na Fase 4**:
 
 ## Artefatos
 - PoC Canvas: `templates/artefatos/poc-canvas.md` (`schemas/poc-canvas.md`), criado na Fase 2 e completado aqui nas seções 6 a 8 (ponto de chegada, abordagens e fatias); os resultados e a decisão são da Fase 4.
-- MVP Canvas: `templates/artefatos/mvp-canvas.md`, criado na Fase 2 e completado aqui nas seções 6 a 11. Um só documento; o Histórico registra as versões, e completá-lo o devolve a `Rascunho` até nova confirmação.
+- MVP Canvas: `templates/artefatos/mvp-canvas.md`, criado na Fase 2 e completado aqui nas seções 6 a 11. Um só documento; o Histórico registra as versões, e completá-lo não desmarca a linha da Fase 2: a linha da Fase 3 é marcada por um humano (ADR 0043).
 - Propostas de abordagens: `templates/artefatos/propostas-abordagens.md`, gravado antes das fatias quando o agente é acionado.
 
 ## Cards

@@ -26,8 +26,8 @@ Localizar os cards de épico (`backends.md`). **Só se cria card em épico com `
 - Épico em `Backlog`: parar e dizer que um humano precisa movê-lo para `Elaboration` (marcando `backlog` em `revisoes`, com `responsavel`; ADR 0034). **Nunca mover o épico.**
 - Épico em `Implementation` ou `Closed`: não criar cards novos; informar o estado e, se o usuário insistir, perguntar.
 - Épico `Elaboration` sem `backlog` em `revisoes` ou sem `responsavel`: parar e avisar.
-- **Épico de PoC:** o PoC Canvas (seções 1 a 5) precisa estar `Confirmado`.
-- **Épico de MVP:** o MVP Canvas precisa estar `Confirmado` (seções 1 a 5) e o épico de PoC dele, se houver, `Closed` com a abordagem decidida.
+- **Épico de PoC:** a linha da Fase 2 do PoC Canvas (seções 1 a 5) precisa estar marcada `[x]` (ADR 0043).
+- **Épico de MVP:** a linha da Fase 2 do MVP Canvas (seções 1 a 5) precisa estar marcada `[x]` e o épico de PoC dele, se houver, `Closed` com a abordagem decidida.
 - **Épico de Feature:** as hipóteses de que ela depende (`depende_de` na Lista) precisam estar validadas e o épico de PoC dela, se houver, `Closed`; senão, parar e avisar.
 - Se o usuário não indicar o épico, listar os que estão em `Elaboration` e perguntar.
 
@@ -57,7 +57,7 @@ Apresentar a lista e **pedir confirmação** antes de criar qualquer card.
 
 **Passo 5: Experimentos.** Criar um card `experiment` (label `PoC`) por fatia confirmada, com `poc_canvas`, `fatia`, `abordagem` (`A<n>`), `hipoteses` e `depende_de` (a fatia anterior).
 
-**Passo 6: MVP Canvas (épico de MVP) ou Feature Canvas (épico de Feature).** Só com o épico de PoC fechado (ou dispensado, com motivo e decisão humana), preencher as seções 6 a 11 do `mvp-canvas.md` (MVP) ou do `feature-canvas.md` (Feature): resumo do PoC (do PoC Canvas e da Lista, sem reinterpretar o nível), abordagem técnica (copiada da **decisão do PoC Canvas**), primeira fatia vertical, fatias seguintes e ajustes. Isso altera um documento `Confirmado`: ele volta a `Rascunho`, registrar no Histórico, e **só um humano o confirma**.
+**Passo 6: MVP Canvas (épico de MVP) ou Feature Canvas (épico de Feature).** Só com o épico de PoC fechado (ou dispensado, com motivo e decisão humana), preencher as seções 6 a 11 do `mvp-canvas.md` (MVP) ou do `feature-canvas.md` (Feature): resumo do PoC (do PoC Canvas e da Lista, sem reinterpretar o nível), abordagem técnica (copiada da **decisão do PoC Canvas**), primeira fatia vertical, fatias seguintes e ajustes. Isso não mexe na linha da Fase 2; registrar no Histórico, e **só um humano marca a linha da Fase 3** (`[x]`, com nome e data).
 
 **Passo 7: Stories (épico de MVP ou de Feature).** Escrever como **fatias verticais**, da mais simples à mais complexa, depois da confirmação do passo 6: a primeira é a menor que atravessa todas as camadas; cada story tem `hipoteses` (as que permite medir) e `fatia`; cabe em um sprint, é rapidamente testável e deixa a solução utilizável; story grande demais ou não testável logo é dividida. Em Feature, a primeira fatia usa o que o MVP já construiu. Pedir confirmação da lista antes de criar. **Só o título, o tipo e as hipóteses**: o EARS e os critérios são da elaboração (Fase 4).
 
@@ -81,5 +81,5 @@ Informar contra o **critério de conclusão**: cada hipótese de cada épico em 
 - Criar fatia (experimento ou story) sem o ponto de chegada confirmado, ou inventar o ponto de chegada.
 - Criar fatia de PoC para proposta do agente sem a decisão do usuário registrada.
 - Enviar ao agente de abordagens dado identificável do projeto ou texto das fontes, ou tratar proposta do agente como evidência.
-- Confirmar por conta própria o PoC Canvas ou o MVP Canvas.
+- Marcar por conta própria uma linha da checklist de fases do PoC Canvas, do MVP Canvas ou do Feature Canvas.
 - Criar contêineres, apagar artefatos ou cards, ou alterar fontes.

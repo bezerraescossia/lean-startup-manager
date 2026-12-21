@@ -1,8 +1,13 @@
 # Template de artefato: Feature Canvas
 
-**Tipo:** documento (`specs/transversal/ciclo-de-vida.md`): `Rascunho` | `Confirmado`; metadados comuns no topo (`artefato: feature-canvas`, `projeto`, `feature`, `ciclo`, `status`, `atualizado_em`; quem confirmou e quando ficam no Histórico).
+**Tipo:** documento por fases (`specs/transversal/ciclo-de-vida.md`, ADR 0043): sem `status`, com a checklist "Fases" no topo; metadados comuns no topo (`artefato: feature-canvas`, `projeto`, `feature`, `ciclo`, `atualizado_em`; quem confirmou e quando ficam na linha da fase e no Histórico).
 **Título da página:** `Feature Canvas — <nome da Feature>` (o nome único declarado no Enquadramento, ADR 0030; não depende do ID do card).
-**Natureza:** um por **épico de Feature**, no mesmo padrão do MVP Canvas (ADR 0031). Um só documento: criado na **Fase 2** (seções 1 a 5) e completado na **Fase 3** (6 a 11), depois que o épico de PoC da Feature, se há, fechou e a abordagem foi decidida. O Histórico registra cada versão; completar um documento `Confirmado` o devolve a `Rascunho` até nova confirmação (`ciclo-de-vida.md`).
+**Natureza:** um por **épico de Feature**, no mesmo padrão do MVP Canvas (ADR 0031). Um só documento: criado na **Fase 2** (seções 1 a 5) e completado na **Fase 3** (6 a 11), depois que o épico de PoC da Feature, se há, fechou e a abordagem foi decidida. O Histórico registra cada versão; completar a Fase 3 não mexe na linha da Fase 2, e alterar uma seção já confirmada desmarca só a linha da fase dela (`ciclo-de-vida.md`).
+
+## Fases
+- [ ] Fase 2: seções 1 a 5
+- [ ] Fase 3: seções 6 a 11
+(Marcar `[x]` e acrescentar ", confirmadas por <nome> em <data>" só quando um humano confirma.)
 
 ## 1. Roteamento das hipóteses
 Não é mantido aqui (ADR 0029): o destino de cada hipótese está na **Lista de hipóteses** (`destino = feature` e `grupo_feature` igual ao nome desta Feature). Este documento traz só as hipóteses da Feature (seção 2).

@@ -24,7 +24,7 @@ Conferir a saída contra o `criterio_de_fechamento` e listar o que falta.
 
 ## `Closed`
 A saída é registrada no destino do card:
-- com `produz`, no artefato que a pediu (o `ponto_de_chegada`, na seção do Canvas), que volta a `Rascunho` para confirmação humana;
+- com `produz`, no artefato que a pediu (o `ponto_de_chegada`, na seção do Canvas), cuja linha de fase é desmarcada para nova confirmação humana (ADR 0043);
 - em levantamento, como evidência no item da Lista da hipótese afetada (`schemas/evidencia.md`; nível 1 sem execução).
 
 As subtarefas do plano seguem `schemas/card.md` (regra 4a): estados `Backlog`, `UAT` e `Closed`, com a automação movendo todas (ADR 0039) e abrindo pendências no card pai quando precisa do humano (ADR 0040).

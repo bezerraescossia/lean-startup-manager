@@ -1,6 +1,6 @@
 # Schema: PoC Canvas
 
-Documento do **épico de PoC** (`schemas/epico.md`, `tipo = poc`): resume o que o PoC precisa provar e acompanha a abordagem, as fatias, os resultados e a decisão. Conteúdo em `templates/artefatos/poc-canvas.md`; um por épico de PoC, no padrão do MVP Canvas (um só documento, criado na Fase 2 e completado nas Fases 3 e 4). Substitui o antigo artefato PoC por experimento (ADR 0015); os experimentos são cards `experiment` com label `PoC` que apontam para o épico, e cada fatia tem sua linha na seção 8.
+Documento do **épico de PoC** (`schemas/epico.md`, `tipo = poc`): resume o que o PoC precisa provar e acompanha a abordagem, as fatias, os resultados e a decisão. Conteúdo em `templates/artefatos/poc-canvas.md`; um por épico de PoC, no padrão do MVP Canvas (um só documento, criado na Fase 2 e completado nas Fases 3 e 4). Documento por fases (ADR 0043): sem `status`, com a checklist "Fases" (Fase 2: seções 1 a 5; Fase 3: 6 a 8; Fase 4: 9 a 11) marcada só por um humano. Substitui o antigo artefato PoC por experimento (ADR 0015); os experimentos são cards `experiment` com label `PoC` que apontam para o épico, e cada fatia tem sua linha na seção 8.
 
 ## Campos
 

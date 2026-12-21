@@ -1,8 +1,13 @@
 # Template de artefato: MVP Canvas
 
-**Tipo:** documento (`specs/transversal/ciclo-de-vida.md`): `Rascunho` | `Confirmado`; metadados comuns no topo.
+**Tipo:** documento por fases (`specs/transversal/ciclo-de-vida.md`, ADR 0043): sem `status`, com a checklist "Fases" no topo; metadados comuns no topo (`artefato`, `projeto`, `ciclo`, `atualizado_em`).
 **Título da página:** `MVP Canvas`
-**Natureza:** uma página, escrita na Fase 2 **antes** de qualquer construção: o que o MVP precisa provar. É **um só documento**: a Fase 3 o completa com as seções 6 a 11, depois que o épico de PoC que o destrava fechou e a abordagem foi decidida (Fase 4). O Histórico registra cada versão; completar um documento `Confirmado` o devolve a `Rascunho` até nova confirmação (`ciclo-de-vida.md`).
+**Natureza:** uma página, escrita na Fase 2 **antes** de qualquer construção: o que o MVP precisa provar. É **um só documento**: a Fase 3 o completa com as seções 6 a 11, depois que o épico de PoC que o destrava fechou e a abordagem foi decidida (Fase 4). O Histórico registra cada versão; completar a Fase 3 não mexe na linha da Fase 2, e alterar uma seção já confirmada desmarca só a linha da fase dela (`ciclo-de-vida.md`).
+
+## Fases
+- [ ] Fase 2: seções 1 a 5
+- [ ] Fase 3: seções 6 a 11
+(Marcar `[x]` e acrescentar ", confirmadas por <nome> em <data>" só quando um humano confirma.)
 
 ## 1. Roteamento das hipóteses
 Não é mantido aqui (ADR 0029): o destino de cada hipótese (`destino`, `grupo_feature`, `motivo_roteamento`) está na **Lista de hipóteses**, confirmado na Fase 1 (`specs/transversal/roteamento.md`). Este documento traz só as hipóteses com destino `mvp` (seção 2). A seção 1 fica como ponteiro, para a numeração das demais não mudar.

@@ -14,6 +14,8 @@ Specs, schemas e templates são agnósticos de backend.
 3. `templates/`, `schemas/`, `config/atlassian.yml`, `config/local.yml`
 4. `projects/<slug>/project.yml` do projeto em questão (schema em `schemas/project.md`; para saber os backends)
 
+Para escrever código, ler `codigo` em `projects/<slug>/project.yml` (um repositório por componente, ADR 0044); só a Fase 4 escreve código.
+
 ## Próximos passos
 `TODO.md` na raiz lista o que está previsto. Consultar antes de começar um trabalho novo e
 atualizar ao concluir ou ao surgir uma pendência.
@@ -24,7 +26,7 @@ atualizar ao concluir ou ao surgir uma pendência.
 - Nas specs, a coluna "Artefato de destino" nomeia sempre um template de `templates/artefatos/` (e "Card", um de `templates/cards/`); nunca cita o backend.
 - Fontes em `projects/<slug>/fontes/` são entradas (ADR 0005). Ao derivar conteúdo delas, citar `F-<nnn>` e trecho; nunca preencher lacuna sem suporte e nunca tratar derivação como validação.
 - Contêineres (espaço e página raiz do Confluence, projeto Jira) já existem e nunca são criados pela automação; se faltarem, parar e avisar. Artefatos e cards são criados pela automação, a partir dos templates, se ainda não existirem; antes de criar, localizar pelo procedimento do ADR 0006 (título exato) e, em caso de dúvida, perguntar em vez de criar.
-- Estados e confirmação de artefatos seguem `specs/transversal/ciclo-de-vida.md`: documentos só `Rascunho` ou `Confirmado`, com quem confirmou e quando registrados no Histórico; só um humano confirma.
+- Estados e confirmação de artefatos seguem `specs/transversal/ciclo-de-vida.md`: documentos só `Rascunho` ou `Confirmado`, com quem confirmou e quando registrados no Histórico; PoC Canvas, MVP Canvas e Feature Canvas não têm status e usam checklist por fase (ADR 0043); só um humano confirma.
 - Ler `backends` do `project.yml` antes de qualquer leitura ou escrita; nunca assumir Atlassian.
 - Escrita no Confluence/Jira é ação externa: confirmar com o usuário antes, salvo autorização explícita. Escrita local não exige confirmação extra.
 - Hipótese **não é card**: é item da lista de hipóteses (artefato). Cards (épicos, stories, PoCs) referenciam os IDs `H-<nnn>` que validam (ADR 0002).

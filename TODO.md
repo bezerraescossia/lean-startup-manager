@@ -13,6 +13,8 @@ Lembretes do Rafael. Não são passos para a automação.
 
 ## Lembretes
 
+- [ ] Cenarium: migrar o PoC Canvas (id 3407873, ainda com `status` `Rascunho`) para a checklist de fases (ADR 0043), com as linhas das Fases 2 e 3 abertas até a reconfirmação humana (seções 2, 3, 5 e 8 foram alteradas depois da última confirmação); confirmar também o artefato Propostas de abordagens (`Rascunho`) e a Lista v9
+
 - [ ] Decidir quem pode confirmar cada documento (hoje: pessoa nomeada; no Registro de decisão, o decisor)
 - [ ] Feature que só tem hipóteses de factibilidade (como tratá-la; `specs/2-epicos.md`, "Em aberto")
 - [ ] Prefixos dos IDs de card (`config/local.yml`, "a confirmar")
