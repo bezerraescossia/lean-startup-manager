@@ -15,7 +15,7 @@ Lembretes do Rafael. Não são passos para a automação.
 - [ ] Decidir quem pode confirmar cada documento (hoje: pessoa nomeada; no Registro de decisão, o decisor)
 - [ ] Feature que só tem hipóteses de factibilidade (como tratá-la; `specs/2-epicos.md`, "Em aberto")
 - [ ] Prefixos dos IDs de card (`config/local.yml`, "a confirmar")
-- [ ] Fase 4: skill `fase-4`, formato de EARS, templates de spike, enabler e bug, tasks do `Plan`
+- [ ] Fase 4: spike definido (ADR 0035, skill `fase-4` parcial); falta experiment, story (formato de EARS), enabler e bug, e as tasks do `Plan` desses tipos
 - [ ] Fase 5 (Decisão): spec, template `registro-decisao` e skill
 - [ ] Specs `discovery-continuo` e `retrospectiva`; skill `revisar-mapa`
 - [ ] Validador para as Fases 4 e 5
