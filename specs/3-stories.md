@@ -19,7 +19,7 @@ Fonte humana: METHODOLOGY.md, seção "Fase 3: Stories". A elaboração (detalha
 - **Épico de MVP:** o MVP Canvas está `Confirmado` e o épico de PoC dele, se houver, está `Closed` com a abordagem decidida (`schemas/epico.md`, regra 6).
 - **Épico de Feature:** as hipóteses de que ele depende foram validadas e o épico de PoC dele, se houver, está `Closed`.
 - Cards de construção (MVP e Feature) só se criam em épico `Elaboration` cujo ciclo tem escopo `mvp` ou `feature`; num ciclo de escopo `poc` só o épico de PoC roda (ADR 0030).
-- Todo card nasce em `Backlog`. **A automação nunca move um card de estado**; toda transição é humana.
+- Todo card nasce em `Backlog`. **A automação nunca move um card de estado**; toda transição é humana (exceção: as subtarefas `automacao` da Fase 4, que a automação move entre `Backlog`, `UAT` e `Closed`, ADR 0039).
 
 ## Regra do ponto de chegada (fatiamento reprodutível)
 Fatiar é partir de um **ponto de chegada** conhecido e ir de trás para a frente: a última fatia coincide com ele, e as anteriores são os caminhos mais simples até ele. Sem ponto de chegada, a ordem das fatias não tem critério. Vale para os experimentos do PoC e para as stories de MVP e de Feature.

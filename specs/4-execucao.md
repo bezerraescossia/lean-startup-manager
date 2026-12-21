@@ -24,7 +24,7 @@ O conteúdo de cada estado, por tipo de card, está no template do tipo (`templa
   - A última task confere a saída e a registra onde o card a destina.
   - A duração das tasks `humano` e o `timebox` são opcionais e do humano, informados no card. A automação não os pergunta nem os estima; se constarem, avisa quando a soma das durações passar do `timebox`.
   - O plano só é gravado com a confirmação do humano.
-- **`Implementation`:** a automação executa só as subtarefas `automação` e registra o resultado na própria subtarefa; nas `humano`, registra o que o humano informa. Quem conclui a subtarefa é o humano. Nunca inventa dado, fonte ou número.
+- **`Implementation`:** a automação executa só as subtarefas `automação`, registra o resultado na própria subtarefa e a move de `Backlog` para `UAT`; só a leva a `Closed` depois da confirmação do humano (`UAT` significa resultado entregue, esperando conferência; ADR 0039); nas `humano`, registra o que o humano informa. Quem conclui a subtarefa é o humano. Nunca inventa dado, fonte ou número.
 - **`Testing`:** a automação confere a saída contra os critérios do template do tipo e lista o que falta.
 - **`Closed`:** a automação confere que o resultado está registrado onde o template do tipo destina. Nunca marca `Validada` ou `Refutada`.
 
@@ -52,7 +52,7 @@ PoC Canvas (elaboração, resultados e decisão, `templates/artefatos/poc-canvas
 Os da Fase 3; esta fase não cria cards novos de épico, exceto `bug` e `enabler` descobertos durante a execução (a confirmar).
 
 ## Validações
-- Cada transição de estado de card tem registro de quem a fez (humano).
+- Cada transição de estado de card tem registro de quem a fez (humano; no caso das subtarefas `automacao`, a automação, com a confirmação do humano registrada para `Closed`).
 - Card em `Plan` tem subtarefas (tasks) com todos os campos, sem ciclo em `depende_de`, com cada critério de fechamento coberto e, se o humano informou `timebox` e durações, a soma das durações dentro do `timebox`; em `Implementation` ou depois, tem plano; em cada estado, tem o que o template do tipo pede para ele; em `Closed`, tem resultado registrado e a hipótese afetada.
 - Nenhuma hipótese `Validada` ou `Refutada` sem evidência de nível 2 conforme o critério e confirmação humana.
 - Alternativas de PoC compararam entradas e critérios iguais, e a escolha tem motivo e confirmação humana no PoC Canvas.
@@ -62,7 +62,7 @@ Os da Fase 3; esta fase não cria cards novos de épico, exceto `bug` e `enabler
 Cada épico (PoC, MVP ou Feature) tem os resultados registrados para cada hipótese que se propôs a validar. Verificável pelo validador de fase.
 
 ## Pontos de confirmação humana
-Toda transição de estado; o resultado de cada PoC; a escolha da abordagem; o veredito de qualquer hipótese.
+Toda transição de estado (exceto as subtarefas `automacao`, em que o humano confirma o resultado antes de `Closed`); o resultado de cada PoC; a escolha da abordagem; o veredito de qualquer hipótese.
 
 ## Em aberto
 - Seções por estado dos templates de `experiment`, `story`, `enabler` e `bug` (o do `spike` já as tem).
