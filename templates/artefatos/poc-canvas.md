@@ -6,8 +6,8 @@
 
 ## 1. Épico que o PoC destrava
 - **Épico de PoC:** `E-<nnn>`
-- **Destrava (`valida_para`):** `E-<nnn>` (MVP) ou Feature `E-<nnn>`
-- **Roteamento:** ver a tabela de roteamento do MVP Canvas (seção 1); se o projeto não tem épico de MVP, a tabela fica aqui.
+- **Destrava (`valida_para`):** `E-<nnn>` (MVP) ou Feature `E-<nnn>`; "nenhum, projeto só de PoC" se o Enquadramento não tem ciclo `mvp` nem `feature` (ADR 0030)
+- **Roteamento:** ver o destino de cada hipótese na Lista de hipóteses (campo `destino`, ADR 0029).
 
 ## 2. Hipóteses que o PoC valida
 Instantâneo da Lista (data). Hipóteses de `factibilidade_tecnica` (e as de outras classes medidas pela própria execução do PoC, por desvio confirmado).
@@ -19,7 +19,7 @@ Instantâneo da Lista (data). Hipóteses de `factibilidade_tecnica` (e as de out
 - **Fica de fora:**
 
 ## 4. Duração e orçamento
-Da Fase 0 (Enquadramento): duração máxima do épico de PoC (`limites_mvp.fracao_poc` ou a do ciclo), pessoas e dinheiro. Nunca presumidos.
+Do Enquadramento: o ciclo de escopo `poc`, seu `tempo` (duração e pessoas) e o dinheiro. **Duração máxima do épico de PoC:** herdada do ciclo (`tempo` no Enquadramento), com ajuste só para menos, decidido e registrado pelo humano no Canvas (ADR 0033). Escrever "herdada do ciclo N (Enquadramento): <duração>" ou o valor menor, com quem decidiu e por quê.
 
 ## 5. Riscos e dependências abertas
 
@@ -65,7 +65,7 @@ O veredito da hipótese (`Validada` ou `Refutada`) depende de evidência de nív
 ## 11. Decisão da abordagem *(Fase 4)*
 - **Abordagem escolhida (A<n>):**
 - **Motivo:**
-- **Se nenhuma passou:** registrar e ir à Fase 5 (PoC do MVP) ou tratar como falha local (PoC de Feature).
+- **Se nenhuma passou:** registrar e ir à Fase 5 (PoC do MVP ou do projeto) ou tratar como falha local (PoC de Feature).
 - **Confirmada por e em:**
 
 ## Histórico

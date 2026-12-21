@@ -7,7 +7,7 @@ Documento do **épico de PoC** (`schemas/epico.md`, `tipo = poc`): resume o que 
 | Campo | Tipo | Obrigatório | Regra |
 |---|---|---|---|
 | `epico` | ID de épico | sim | O épico de PoC (`E-<nnn>`, `tipo = poc`). |
-| `valida_para` | ID de épico | sim | O MVP ou a Feature que o PoC destrava; igual ao do card do épico. |
+| `valida_para` | ID de épico | só se há ciclo `mvp` ou `feature` | O MVP ou a Feature que o PoC destrava; igual ao do card do épico. Vazio ("nenhum, projeto só de PoC") quando nenhum ciclo tem escopo `mvp` ou `feature` (ADR 0030). |
 | `hipoteses[]` | lista de IDs | sim, ao menos 1 | Hipóteses `factibilidade_tecnica` do épico (e as de outras classes medidas pela própria execução, por desvio confirmado). |
 | `ponto_de_chegada` | objeto | Fase 3, antes das fatias | `spike` (card que o produz), `cenarios[]` (cada um com `elementos`, `hipotese` e `fonte`), `dimensoes_de_complexidade[]` ordenadas, `confirmado_por`, `confirmado_em`. Condição para criar fatias. |
 | `abordagens[]` | lista | Fase 3 | `id` `A<n>` único; `descricao` (mecanismo, ferramentas, etapas, entradas e saídas, sem completar o que as fontes não definem); `origem` (`fonte` com `F-<nnn>` e trecho \| `proposta_agente` com `base` \| `decisao_humana` com quem decidiu); `decisao` (`testar` \| `nao_seguida`). Proposta do agente é nível 0. |
@@ -25,7 +25,7 @@ Documento do **épico de PoC** (`schemas/epico.md`, `tipo = poc`): resume o que 
 4. Resultado exige registro como evidência no item da Lista afetado. A mudança de status da hipótese precisa de confirmação humana.
 5. Critério alterado depois de ver o resultado: o resultado é `inconclusivo`.
 6. Toda abordagem tem `origem` rastreável e consta no artefato Propostas de abordagens quando é proposta do agente.
-7. Nenhuma abordagem passou: no PoC do MVP, o projeto vai à Fase 5; no PoC de uma Feature, a falha é local (`blocked` ou `Closed`, por decisão humana).
+7. Nenhuma abordagem passou: no PoC do MVP ou, em projeto só de PoC, do projeto, vai à Fase 5; no PoC de uma Feature, a falha é local (`blocked` ou `Closed`, por decisão humana).
 8. As fatias são verticais e progressivas: a primeira é a menor que atravessa todas as camadas; as seguintes aumentam em complexidade ou em cenários.
 9. **Fatias só existem com o ponto de chegada confirmado** (`ponto_de_chegada`, confirmado por um humano). Cada fatia aponta para o elemento que cobre, e a última coincide com o ponto de chegada. Fatia criada sem ponto de chegada confirmado é inválida; enquanto ele não existe, só o spike que o produz (e os enablers) podem existir.
 

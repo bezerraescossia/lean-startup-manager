@@ -7,8 +7,8 @@
 
 ## Hipótese <H-nnn>
 - **Enunciado e critérios:** (da Lista)
-- **Por que há propostas:** Formulário Canvas "Não sabe"/"em parte", ou menos de duas abordagens candidatas.
-- **Restrições consideradas:** (Enquadramento, Canvas, Formulário)
+- **Por que há propostas:** Lean Canvas (pergunta-guia "a equipe sabe como implementar?") "Não sabe"/"em parte", ou menos de duas abordagens candidatas.
+- **Restrições consideradas:** (Enquadramento, Lean Canvas)
 - **Abordagens já levantadas** (fontes ou decisão humana), com **numeração única `A<n>`** (A1, A2, …): (lista, para não repetir)
 
 ### A<n>: <nome curto> — origem: `proposta_agente`

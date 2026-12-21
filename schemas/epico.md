@@ -6,16 +6,16 @@ Card de épico, de PoC, de MVP ou de Feature (`templates/cards/epico-poc.md`, `e
 |---|---|---|---|
 | `id` | texto | sim | `E-<nnn>` (`config/local.yml`); no Jira, a chave do issue. |
 | `tipo` | enum | sim | `poc` \| `mvp` \| `feature`. Um só `mvp` por projeto, salvo exceção registrada no MVP Canvas. |
-| `titulo` | texto | sim | PoC: "PoC do MVP" ou "PoC da Feature <nome>", com o nome do projeto. MVP: o nome do projeto + "MVP". Feature: a funcionalidade da Solução. |
+| `titulo` | texto | sim | PoC: "PoC do MVP", "PoC da Feature <nome>" ou, se o projeto só tem PoC no escopo, "PoC do projeto", com o nome do projeto. MVP: o nome do projeto + "MVP". Feature: a funcionalidade da Solução. |
 | `hipoteses[]` | lista de IDs | sim, ao menos 1 | `H-<nnn>` da Lista. Cada hipótese elegível está em exatamente um épico. |
-| `ciclo` | inteiro | sim | Ciclo do orçamento (Enquadramento) em que o épico vive. |
-| `duracao_maxima` | duração | sim | Limite do épico. Regras em `specs/2-epicos.md`. Nunca presumida. |
-| `valida_para` | ID de épico | só no PoC | Épico que o PoC destrava: o MVP ("PoC do MVP") ou a Feature ("PoC da Feature X"). Deve existir e ser `mvp` ou `feature`. |
-| `construcao_no_ciclo` | enum | só no MVP | `neste_ciclo` \| `fora_do_ciclo` (quando o ciclo é `apenas_poc`). |
+| `ciclo` | inteiro | sim | Ciclo do Enquadramento cujo `escopo` é igual ao `tipo` do épico (Feature: ciclo `feature` de mesmo nome do `grupo_feature`); o épico de PoC roda num ciclo `poc`. |
+| `duracao_maxima` | duração | sim | Limite do épico: por padrão o `tempo` do ciclo (herdada, não presumida); o humano pode registrar no Canvas um valor menor, nunca maior (ADR 0033). |
+| `valida_para` | ID de épico | só no PoC, se há MVP ou Feature no escopo | Épico que o PoC destrava: o MVP ("PoC do MVP") ou a Feature ("PoC da Feature X"). Deve existir e ser `mvp` ou `feature`. Vazio ("nenhum, projeto só de PoC") quando nenhum ciclo tem escopo `mvp` ou `feature`. |
 | `poc_canvas` | referência | só no PoC | Ponteiro ao PoC Canvas (documento único, completado nas Fases 3 e 4). |
 | `mvp_canvas` | referência | só no MVP | Ponteiro ao MVP Canvas (documento único, completado na Fase 3). |
-| `revisado_por` | texto | se `status` ≠ `Backlog` | Pessoa nomeada (nome completo) que decidiu mover o épico de `Backlog` para `Elaboration`. Decisão humana. Funciona igual no local (frontmatter) e no Jira (campo equivalente, a mapear em `config/atlassian.yml`). |
-| `revisado_em` | data | se `status` ≠ `Backlog` | Data ISO da revisão (proposta, par de `revisado_por`). |
+| `feature_canvas` | referência | só na Feature | Ponteiro ao Feature Canvas (um por Feature, completado na Fase 3; ADR 0031). |
+| `revisoes[]` | lista | se `status` ≠ `Backlog`: contém `backlog` | Etapas cuja revisão foi feita: `backlog`, `elaboration`, `implementation`. Marcar `backlog` é a revisão humana que libera a passagem a `Elaboration` (ADR 0034). No Jira, o campo "Revisões"; no local, frontmatter. |
+| `responsavel` | texto | se `status` ≠ `Backlog` | Pessoa nomeada responsável pelo card, que é o autor das revisões. No Jira, o assignee. |
 | `labels[]` | lista | não | Rótulos do card. `blocked` marca um épico (tipicamente de Feature) **pausado**; o `status` não muda. Remover o rótulo retoma o épico. |
 | `status` | enum | sim | `Backlog` \| `Elaboration` \| `Implementation` \| `Closed` (definidos pelo usuário). Estado do trabalho do card; não é confirmação de documento. Inicial: `Backlog`. |
 
@@ -29,7 +29,7 @@ Card de épico, de PoC, de MVP ou de Feature (`templates/cards/epico-poc.md`, `e
 
 Fluxo: `Backlog` → `Elaboration` → `Implementation` → `Closed`. A Fase 3 só atua em épicos `Elaboration`.
 
-A passagem `Backlog` → `Elaboration` é **decisão humana**: a automação propõe, e só um humano move, registrando `revisado_por` e `revisado_em`. Esses estados valem para o **card de épico**; cards que não são épicos (stories, experiments etc.) têm um fluxo próprio, mais longo, a definir na Fase 3 (`specs/3-stories.md`).
+A passagem `Backlog` → `Elaboration` é **decisão humana**: a automação propõe, e só um humano move, marcando a revisão do backlog (`revisoes`) com o card sob um `responsavel` (a data fica no histórico do backend). Esses estados valem para o **card de épico**; cards que não são épicos (stories, experiments etc.) têm um fluxo próprio, mais longo, a definir na Fase 3 (`specs/3-stories.md`).
 
 ### Pausa e descarte (decidido pelo usuário)
 - **Pausa:** o épico recebe a label `blocked` e permanece no estado em que está.
@@ -40,12 +40,12 @@ A passagem `Backlog` → `Elaboration` é **decisão humana**: a automação pro
 0. A Fase 2 só cria épicos com `status = Backlog`.
 1. `hipoteses` vazio: inválido (card sem hipótese fica fora do escopo).
 2. Hipótese inexistente na Lista, `Validada` ou `Refutada`: inválido.
-3. Ciclo `apenas_poc`: `duracao_maxima` ≤ duração do ciclo; no épico de MVP, `construcao_no_ciclo = fora_do_ciclo` e `duracao_maxima` pode ser registrada como "fora do ciclo, a definir pelo decisor no ciclo que incluir construção" (nunca presumida).
-4. Algum ciclo `mvp_completo`: MVP com `duracao_maxima` ≤ `limites_mvp.duracao_max`; PoC com `duracao_maxima` ≤ `limites_mvp.fracao_poc` (o limite do épico de PoC).
-5. `tipo = poc` exige `valida_para` (épico existente, `mvp` ou `feature`) e ao menos uma hipótese `factibilidade_tecnica` no épico. Épico `mvp` ou `feature` não tem `valida_para`.
+3. O `ciclo` do épico tem `escopo` igual ao `tipo` (Feature: `feature` igual ao `grupo_feature`); o PoC roda num ciclo `poc`. `duracao_maxima` ≤ `tempo` do ciclo: herdada dele por padrão, ou menor por decisão humana registrada no Canvas (ADR 0033).
+4. Só existem épicos dos tipos que estão no escopo dos ciclos do Enquadramento (ADR 0030). Hipótese cujo destino natural não está no escopo é `fora_do_escopo` na Lista e não tem épico.
+5. `tipo = poc` exige ao menos uma hipótese `factibilidade_tecnica` no épico e um ciclo de escopo `poc`; `valida_para` (épico existente, `mvp` ou `feature`) é obrigatório quando há ciclo de escopo `mvp` ou `feature`, e fica vazio quando não há. Épico `mvp` ou `feature` não tem `valida_para`.
 6. **Ordem:** o épico de MVP ou de Feature que tem um épico de PoC (cujo `valida_para` aponta para ele) só pode sair de `Backlog` depois que esse PoC estiver `Closed` com a decisão da abordagem registrada (ou o PoC dispensado, por decisão humana registrada).
 7. Os cards filhos apontam o épico (Fase 3). Cada hipótese está em exatamente um épico.
 
 ## Em aberto
-- Workflow e transições no Jira, e o campo equivalente a `revisado_por`/`revisado_em`.
+- Workflow e transições no Jira, (o campo de revisão e o responsável já estão mapeados: ADR 0034).
 - Campo ou link no Jira para `hipoteses[]` (`config/atlassian.yml`).

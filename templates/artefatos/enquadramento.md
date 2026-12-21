@@ -22,16 +22,10 @@ Itens que vêm de fontes citam `F-<nnn>` e trecho; os demais não levam marcaç�
 - **Fonte:** <...>
 
 ## Orçamento por ciclo
-| Ciclo | Escopo (`apenas_poc` ou `mvp_completo`) | Tempo (duração e pessoas) | Dinheiro (valor e moeda, ou "sem orçamento financeiro") | Observação |
-|---|---|---|---|---|
-| 1 | | | | |
-
-## Limites do MVP
-Obrigatório se algum ciclo tem escopo `mvp_completo`. Senão: "não aplicável neste ciclo", com o motivo.
-
-- **Duração máxima do épico de MVP:** <...>
-- **Limite de duração do épico de PoC:** <...>
-- Referência da metodologia: MVP até 8 semanas, 2 primeiras para o PoC, ajustáveis.
+O escopo de cada ciclo é o tipo de épico que ele executa (um por ciclo). Os ciclos listados dizem o que se espera do projeto (ADR 0030). O Discovery contínuo está sempre no escopo, sem ciclo. A duração máxima de cada épico não é definida aqui, e sim no Canvas dele.
+| Ciclo | Escopo (`poc`, `mvp` ou `feature`) | Feature (nome, só se o escopo é `feature`) | Tempo (duração e pessoas) | Dinheiro (valor e moeda, ou "sem orçamento financeiro") | Observação |
+|---|---|---|---|---|---|
+| 1 | | | | | |
 
 ## Sprint
 - **Duração fixa do sprint:** <...>

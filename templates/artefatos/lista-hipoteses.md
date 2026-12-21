@@ -4,7 +4,7 @@
 
 **Título:** `Lista de hipóteses`
 **Natureza:** artefato-fonte das hipóteses (ADR 0002). Editado e revisado a cada sprint. Campos em `schemas/hipotese.md`.
-**Cabeçalho:** data da última revisão, ciclo, contagem por status.
+**Cabeçalho:** data da última revisão, ciclo, contagem por status e por destino.
 
 ## Matriz de evidência x importância
 Seção **gerada** a partir dos itens abaixo (nunca editada à mão), regenerada a cada mudança da Lista. Eixos: importância x nível de evidência (0, 1 e 2). Cada célula lista os IDs e a classe; nível 2 são os fatos e as hipóteses refutadas, mantidos para rastreabilidade.
@@ -17,8 +17,8 @@ Seção **gerada** a partir dos itens abaixo (nunca editada à mão), regenerada
 Formato: só a tabela 2x2, igual nos dois backends (ADR 0007). Snapshot por sprint no histórico da Lista.
 
 ## Tabela resumo
-| ID | Enunciado | Classe | Importância | Nível | Status | Depende de |
-|---|---|---|---|---|---|---|
+| ID | Enunciado | Classe | Importância | Nível | Status | Depende de | Destino |
+|---|---|---|---|---|---|---|---|
 
 ## Detalhe por item
 Uma seção por item (hipótese ou fato), com o ID no título (`### H-001`). Fatos têm nível 2 e status `Validada`:
@@ -30,6 +30,7 @@ Saberemos que estamos certos se <Y>, medido por <Z>, até <D>.
 - Critério de sucesso: <...>
 - Critério de falha: <...>
 - Bloco do Canvas de origem: <bloco>
+- Destino: <poc | mvp | feature (grupo) | discovery_continuo | fora_do_escopo>, com o motivo do roteamento (ADR 0029 e 0030); em `fora_do_escopo`, o destino natural. Fato e `Refutada` não têm destino.
 - Evidências (níveis 1 e 2; nível 0 fica justificado pela fonte): ver tabela abaixo
 - Fonte do enunciado: <F-nnn e trecho, quando existir>
 - Histórico: <data: mudança de nível, importância ou status, e motivo>

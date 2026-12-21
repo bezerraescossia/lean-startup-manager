@@ -19,12 +19,11 @@ Esta fase tem um único artefato, o Enquadramento, e cada passo preenche uma se�
 | 2 | Classificar o tipo: produto próprio ou startup parceira (única fonte do tipo; não existe em `project.yml`) | Seção "Tipo" | Enquadramento | sim |
 | 3 | Listar os stakeholders, com papel e interesse de cada um | Tabela de stakeholders | Enquadramento | sim |
 | 4 | Nomear o decisor (uma pessoa, não um comitê), respondendo "quem pode encerrar o projeto?" | Seção "Decisor" | Enquadramento | **sim, sempre; nunca inferido** |
-| 5 | Definir o orçamento (tempo e dinheiro) e dividi-lo por ciclo, informando o escopo de cada ciclo (`apenas_poc` ou `mvp_completo`) | Tabela de orçamento por ciclo | Enquadramento | **sim, sempre; nunca estimado pela automação** |
-| 6 | Definir o limite de duração do épico de MVP e o limite do épico de PoC. Se nenhum ciclo inclui construção de MVP, registrar "não aplicável" com o motivo | Seção "Limites do MVP" | Enquadramento | **sim, sempre** |
-| 7 | Definir a duração fixa do sprint (cadência de revisão do mapa de hipóteses; toda fatia vertical deve caber nele) | Seção "Sprint" | Enquadramento | **sim, sempre; nunca estimado pela automação** |
-| 8 | Registrar as restrições conhecidas | Lista de restrições | Enquadramento | sim |
+| 5 | Definir o orçamento (tempo e dinheiro) e dividi-lo por ciclo, informando o escopo de cada ciclo (`poc`, `mvp` ou `feature`, com o nome da Feature; um escopo por ciclo). Os ciclos listados dizem o que se espera do projeto (ADR 0030) | Tabela de orçamento por ciclo | Enquadramento | **sim, sempre; nunca estimado pela automação** |
+| 6 | Definir a duração fixa do sprint (cadência de revisão do mapa de hipóteses; toda fatia vertical deve caber nele) | Seção "Sprint" | Enquadramento | **sim, sempre; nunca estimado pela automação** |
+| 7 | Registrar as restrições conhecidas | Lista de restrições | Enquadramento | sim |
 
-Referência da metodologia para o passo 6: MVP até 8 semanas, sendo as 2 primeiras para o PoC, ajustáveis. Para o passo 7: 1 a 4 semanas, ajustável. É sugestão a oferecer ao usuário, nunca valor assumido.
+Referência da metodologia para o passo 6 (sprint): 1 a 4 semanas, ajustável. É sugestão a oferecer ao usuário, nunca valor assumido.
 
 ## Como a automação obtém as informações
 1. Se existem fontes, extrair delas o que houver, citando `F-<nnn>` e trecho (regras de derivação em `specs/1-discovery.md`, aplicáveis aqui).
@@ -47,10 +46,9 @@ Nenhum. Esta fase só produz o artefato de enquadramento.
 - Decisor é **uma pessoa nomeada**. Rejeitar comitê, equipe, cargo sem nome ou "a definir".
 - O decisor aparece também na lista de stakeholders.
 - Orçamento tem tempo e dinheiro, e está dividido por ciclo. Se não há dinheiro, registrar explicitamente "sem orçamento financeiro" em vez de deixar em branco.
-- Cada ciclo tem `escopo` válido.
-- Se algum ciclo tem `mvp_completo`: o limite do épico de MVP é maior que zero e o limite do épico de PoC cabe dentro dele. Se todos são `apenas_poc`: `limites_mvp` é `nao_aplicavel`, com motivo.
+- Cada ciclo tem `escopo` válido (`poc`, `mvp` ou `feature`, e `feature` nomeada e única quando o escopo é `feature`).
 - A duração do sprint está preenchida, é maior que zero e não foi estimada pela automação.
-- Nenhum valor de decisor, orçamento, limite ou duração do sprint foi preenchido pela automação sem confirmação humana.
+- Nenhum valor de decisor, orçamento (inclusive o escopo de cada ciclo) ou duração do sprint foi preenchido pela automação sem confirmação humana.
 
 ## Critério de conclusão
 A página de enquadramento existe e o decisor foi nomeado (METHODOLOGY.md). Verificável pelas validações acima.
@@ -58,7 +56,7 @@ A página de enquadramento existe e o decisor foi nomeado (METHODOLOGY.md). Veri
 **Portão:** a Fase 1 não começa sem este critério. Se o decisor não puder ser nomeado, parar e avisar, em vez de seguir com "a definir".
 
 ## Atualizações posteriores
-- Um ciclo `apenas_poc` termina na Fase 5. Se o decisor escolher seguir para construção, o próximo ciclo entra com `escopo = mvp_completo` e os limites do MVP passam a ser exigidos.
+- Um ciclo termina na Fase 5. Se o decisor escolher seguir, o próximo ciclo entra com o escopo que se quer (`poc`, `mvp` ou `feature`), e isso reabre o roteamento dos itens `fora_do_escopo` da Lista (`transversal/roteamento.md`).
 - A Fase 5 define o orçamento do próximo ciclo; essa atualização é feita na tabela de orçamento do Enquadramento, acrescentando o ciclo sem apagar o anterior.
 - Mudança de decisor, de stakeholders ou de restrições é registrada com data e motivo, sem sobrescrever o histórico.
 

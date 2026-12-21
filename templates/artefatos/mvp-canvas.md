@@ -5,9 +5,7 @@
 **Natureza:** uma página, escrita na Fase 2 **antes** de qualquer construção: o que o MVP precisa provar. É **um só documento**: a Fase 3 o completa com as seções 6 a 11, depois que o épico de PoC que o destrava fechou e a abordagem foi decidida (Fase 4). O Histórico registra cada versão; completar um documento `Confirmado` o devolve a `Rascunho` até nova confirmação (`ciclo-de-vida.md`).
 
 ## 1. Roteamento das hipóteses
-Uma linha por hipótese elegível (`specs/transversal/roteamento.md`). Confirmado pelo usuário.
-| ID | Classe | Importância | Destino (PoC, MVP, Feature ou Discovery contínuo) | Épico | Regra | Motivo / dispensa de PoC |
-|---|---|---|---|---|---|---|
+Não é mantido aqui (ADR 0029): o destino de cada hipótese (`destino`, `grupo_feature`, `motivo_roteamento`) está na **Lista de hipóteses**, confirmado na Fase 1 (`specs/transversal/roteamento.md`). Este documento traz só as hipóteses com destino `mvp` (seção 2). A seção 1 fica como ponteiro, para a numeração das demais não mudar.
 
 ## 2. Hipóteses que o MVP valida
 | ID | Enunciado (resumo) | Classe | Importância | Métrica | Critério de sucesso | Critério de falha |
@@ -19,7 +17,7 @@ Uma linha por hipótese elegível (`specs/transversal/roteamento.md`). Confirmad
 - **Fica de fora:**
 
 ## 4. Duração e orçamento
-Da Fase 0 (Enquadramento): duração máxima, pessoas, dinheiro, limite do épico de PoC (consta no PoC Canvas). Se o ciclo é `apenas_poc`: construção "fora do ciclo <n>", com o motivo.
+Do Enquadramento: o ciclo de escopo `mvp`, seu `tempo` (duração e pessoas) e o dinheiro. **Duração máxima do épico de MVP:** herdada do ciclo (`tempo` no Enquadramento), com ajuste só para menos, decidido e registrado pelo humano no Canvas (ADR 0033). Escrever "herdada do ciclo N (Enquadramento): <duração>" ou o valor menor, com quem decidiu e por quê.
 
 ## 5. Riscos e dependências abertas
 Premissas fora do épico, riscos técnicos e de prazo, pendências ("sem resposta").

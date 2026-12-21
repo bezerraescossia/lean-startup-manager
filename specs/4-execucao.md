@@ -16,7 +16,7 @@ Fonte humana: METHODOLOGY.md, seção "Fase 4: Execução". Os cards vêm da Fas
 | `Closed` | Confere o registro de resultado e a evidência (inclusive de falha, no descarte). | |
 
 ## Épicos
-`Elaboration`: preparado, com os cards criados. `Implementation`: cards em trabalho. `Closed`: todos os cards concluíram ou o épico foi descartado (com a evidência da falha). O épico de PoC fecha com a decisão da abordagem (PoC Canvas) e só então o MVP ou a Feature que ele destrava pode sair de `Backlog`. Toda transição é humana (`revisado_por`, `revisado_em`).
+`Elaboration`: preparado, com os cards criados. `Implementation`: cards em trabalho. `Closed`: todos os cards concluíram ou o épico foi descartado (com a evidência da falha). O épico de PoC fecha com a decisão da abordagem (PoC Canvas) e só então o MVP ou a Feature que ele destrava pode sair de `Backlog`. Toda transição é humana (campo `revisoes` e `responsavel`, ADR 0034).
 
 ## Passos
 1. Para cada card, agir conforme o estado em que está (tabela acima).

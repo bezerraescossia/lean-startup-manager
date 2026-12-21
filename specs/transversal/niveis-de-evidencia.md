@@ -21,7 +21,7 @@ Perguntar sempre, nesta ordem:
 Exemplos que costumam errar:
 - Um protótipo mostrado para pedir opinião é nível 1. O mesmo protótipo com cliques, cadastros ou pré-pedidos medidos é nível 2.
 - Documento ou reunião que **afirma** algo com convicção ("os clientes querem X") é nível 0, mesmo detalhado. Só vira candidato a nível 2 se **traz o dado observado** (ex.: "37 de 50 usuários concluíram o fluxo em 12/2026").
-- Benchmark, documentação confiável ou experiência prévia equivalente: nível 1 para hipóteses de factibilidade (ver regra de roteamento da Fase 2).
+- Benchmark, documentação confiável ou experiência prévia equivalente: nível 1 para hipóteses de factibilidade (ver regra de roteamento, Fase 1).
 - Fonte derivada de outra (ex.: roteiro preenchido a partir de uma transcrição) herda o nível da base original, nunca sobe.
 - PoC que falha ou passa é nível 2 para a hipótese de factibilidade testada, desde que o critério fosse definido antes.
 

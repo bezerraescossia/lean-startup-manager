@@ -1,6 +1,6 @@
 ---
 name: fase-0
-description: Executa a Fase 0 (Enquadramento) da metodologia Lean Startup para um projeto: cria ou atualiza o artefato Enquadramento (nome, objetivo, tipo, stakeholders, decisor, orçamento por ciclo, limites do MVP, duração do sprint, restrições), derivando de fontes quando houver e perguntando o que faltar. Usar quando o usuário pedir para enquadrar, iniciar ou definir decisor e orçamento de um projeto em projects/<slug>/.
+description: Executa a Fase 0 (Enquadramento) da metodologia Lean Startup para um projeto: cria ou atualiza o artefato Enquadramento (nome, objetivo, tipo, stakeholders, decisor, orçamento e escopo por ciclo, duração do sprint, restrições), derivando de fontes quando houver e perguntando o que faltar. Usar quando o usuário pedir para enquadrar, iniciar ou definir decisor e orçamento de um projeto em projects/<slug>/.
 argument-hint: <slug-do-projeto>
 ---
 
@@ -31,13 +31,12 @@ Usar `localizar(enquadramento)` (`backends.md`).
 2. Itens que vêm de uma fonte citam `F-<nnn>` e trecho. Não marcar origem de nenhum outro modo (sem etiquetas "derivado" ou "informado"). A página inteira fica `Rascunho` até a confirmação.
 3. O que as fontes não sustentam não é completado. Se o campo é **obrigatório** (ex.: interesse de cada stakeholder), perguntar ao usuário no passo 4; "sem resposta" só serve para campos opcionais ou enquanto se espera a resposta, nunca na página a confirmar.
 4. Fontes conflitantes: registrar as duas versões e perguntar qual vale.
-5. Fontes sugerem um candidato a decisor, a orçamento ou a limite? Apresentar como **candidato a confirmar**, nunca como valor definitivo.
+5. Fontes sugerem um candidato a decisor, a orçamento ou a escopo de ciclo? Apresentar como **candidato a confirmar**, nunca como valor definitivo.
 
 ## 4. Perguntar
 Perguntar ao usuário o que falta, poucos itens por vez, e **sempre** estes três, mesmo que as fontes pareçam responder:
 - **Decisor:** "Quem pode encerrar o projeto?" Exigir uma pessoa nomeada. Recusar comitê, equipe, cargo sem nome, "a definir".
-- **Orçamento por ciclo:** escopo do ciclo (`apenas_poc` ou `mvp_completo`), tempo (duração e pessoas) e dinheiro (valor e moeda, ou `sem orçamento financeiro`).
-- **Limites do MVP:** duração máxima e limite do épico de PoC, exigidos só se algum ciclo for `mvp_completo`. Se todos forem `apenas_poc`, registrar "não aplicável" com o motivo (não pedir nem inventar limite). Pode citar a referência da metodologia (MVP até 8 semanas, 2 para o PoC) como sugestão; nunca adotá-la sem resposta.
+- **Orçamento por ciclo:** escopo do ciclo (`poc`, `mvp` ou `feature`, com o nome da Feature; um escopo por ciclo; os ciclos listados dizem o que se espera do projeto, ADR 0030), tempo (duração e pessoas) e dinheiro (valor e moeda, ou `sem orçamento financeiro`). A duração máxima de cada épico não se pergunta aqui: vem no Canvas dele.
 - **Sprint:** duração fixa (cadência de revisão do mapa de hipóteses; toda fatia vertical deve caber nele). Pode citar a referência da metodologia (1 a 4 semanas) como sugestão; nunca adotá-la sem resposta.
 
 Nunca estimar, arredondar ou escolher um valor por conta própria.
@@ -58,7 +57,7 @@ Informar o resultado contra o **critério de conclusão**: a página existe e o 
 Listar pendências (campos "sem resposta", itens não confirmados).
 
 ## Nunca
-- Preencher decisor, orçamento, limites ou duração do sprint sem confirmação humana.
+- Preencher decisor, orçamento, escopo de ciclo ou duração do sprint sem confirmação humana.
 - Criar espaço, página raiz ou projeto.
 - Apagar ou sobrescrever histórico.
 - Alterar fontes.

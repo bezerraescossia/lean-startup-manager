@@ -5,10 +5,10 @@ confluence:
   pasta_artefatos: "Artefatos"  # filha direta da pagina_raiz; todo artefato vive dentro dela (ADR 0020)
   titulos:
     enquadramento: "Enquadramento"
-    formulario-canvas: "Formulário Canvas — <Stakeholder>"
     lean-canvas: "Lean Canvas"
     lista-hipoteses: "Lista de hipóteses"
     mvp-canvas: "MVP Canvas"
+    feature-canvas: "Feature Canvas — <nome da Feature>"
     propostas-abordagens: "Propostas de abordagens — <E-nnn>"
     poc-canvas: "PoC Canvas — <E-nnn>"
     registro-decisao: "Registro de decisão (ciclo <n>)"
@@ -18,6 +18,6 @@ confluence:
     pai_esperado: pasta_artefatos  # dentro da pagina_raiz; artefato novo é criado como filho direto dela (ADR 0020)
 
 jira:
-  issue_types: {} # epico_poc, epico_mvp, epico_feature, story, experiment, spike, enabler, bug (hipótese não é card; PoC é label de experiment)
-  status: {}      # workflow por issue type
-  campos: {}      # campo/link para os IDs das hipóteses que o card valida
+  issue_types: {Epic, Bug, Story, Enabler, Experiment, Spike, Subtarefa} # epico_poc, epico_mvp, epico_feature, story, experiment, spike, enabler, bug (hipótese não é card; PoC é label de experiment)
+  status: {Backlog, Elaboration, Plan, Ready for implementation, Implementation, UAT, Closed}      # workflow por issue type
+  campos: {Description, Revisões, Responsável}      # Description: IDs das hipóteses que o card valida; Revisões (caixas: Backlog, Elaboration, Implementation) = `revisoes` do épico; Responsável (assignee) = `responsavel` (ADR 0034)

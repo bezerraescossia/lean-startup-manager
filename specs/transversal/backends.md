@@ -12,7 +12,7 @@ descritos, ainda sem teste.
 | `criar(artefato)` | tipo + conteúdo inicial vindo do template | Cria **só** se `localizar` devolveu "inexistente". |
 | `ler(artefato)` | referência | Devolve o conteúdo e a versão atual. |
 | `atualizar(artefato, mudança)` | referência + versão lida | Altera só as seções afetadas; falha se a versão mudou. |
-| `listar(tipo)` | tipo (ex.: formulários do projeto) | Referências existentes. |
+| `listar(tipo)` | tipo (ex.: propostas de abordagens do projeto) | Referências existentes. |
 
 Não existe `apagar`. A automação nunca remove artefatos nem cards.
 
@@ -59,5 +59,4 @@ A definir junto com as Fases 2 e 3: formato dos cards, referência às hipótese
 (`config/local.yml`, `config/atlassian.yml`, `templates/cards/`). As regras comuns acima valem para cards.
 
 ## Em aberto
-- Como o formulário Canvas por stakeholder é listado e escolhido (padrão de nome e qualificador).
 - Migração de um projeto entre backends (operação explícita, a definir).

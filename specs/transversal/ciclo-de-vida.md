@@ -6,7 +6,7 @@ Padrão único para todos os artefatos. As specs de fase só dizem **quando** um
 
 | Tipo | Artefatos | Status do artefato |
 |---|---|---|
-| **Documento** (ponto de acordo) | Enquadramento, Formulário Canvas, Lean Canvas, PoC Canvas, MVP Canvas, Propostas de abordagens, Registro de decisão | `Rascunho` \| `Confirmado` |
+| **Documento** (ponto de acordo) | Enquadramento, Lean Canvas, PoC Canvas, MVP Canvas, Feature Canvas, Propostas de abordagens, Registro de decisão | `Rascunho` \| `Confirmado` |
 | **Registro vivo** (atualizado continuamente) | Lista de hipóteses (inclui os fatos, as evidências e a seção da matriz) | Sem status de documento. Cada item tem seu próprio status e histórico; a Matriz é gerada e não é confirmada. |
 
 ## Documento: estados e metadados
