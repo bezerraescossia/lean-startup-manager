@@ -17,7 +17,7 @@ Título, tipo, `hipoteses[]` (as que a pesquisa pode ajudar a validar) e, opcion
 Tasks como subtarefas do card, conforme a regra comum. Os critérios a cobrir são os do `criterio_de_fechamento`; a última task confere a saída e a registra no destino do `Closed`.
 
 ## `Implementation`
-A automação executa as tasks `automação` do tipo, por exemplo: ler fontes, pesquisar na web com termos genéricos (nunca nome de projeto, de pessoas ou clientes, nem texto das fontes) e redigir rascunho. Registra em `achados` o que foi encontrado, com fonte e o nível de evidência alcançado (documentação ou benchmark sem execução é nível 1). Lacuna vira pergunta ao humano; nunca se inventa cenário, elemento, número ou fonte.
+A automação executa todas as subtarefas do plano, por exemplo: ler fontes, pesquisar na web com termos genéricos (nunca nome de projeto, de pessoas ou clientes, nem texto das fontes) e redigir rascunho. Registra em `achados` o que foi encontrado, com fonte e o nível de evidência alcançado (documentação ou benchmark sem execução é nível 1). Lacuna ou inconsistência vira pendência no card pai (regra 4a, ADR 0040); nunca se inventa cenário, elemento, número ou fonte.
 
 ## `Testing`
 Conferir a saída contra o `criterio_de_fechamento` e listar o que falta.
@@ -27,6 +27,6 @@ A saída é registrada no destino do card:
 - com `produz`, no artefato que a pediu (o `ponto_de_chegada`, na seção do Canvas), que volta a `Rascunho` para confirmação humana;
 - em levantamento, como evidência no item da Lista da hipótese afetada (`schemas/evidencia.md`; nível 1 sem execução).
 
-As subtarefas do plano seguem `schemas/card.md` (regra 4a): estados `Backlog`, `UAT` e `Closed`, com a automação movendo as de label `automacao` (ADR 0039).
+As subtarefas do plano seguem `schemas/card.md` (regra 4a): estados `Backlog`, `UAT` e `Closed`, com a automação movendo todas (ADR 0039) e abrindo pendências no card pai quando precisa do humano (ADR 0040).
 
 _a definir: issue type e workflow no Jira._

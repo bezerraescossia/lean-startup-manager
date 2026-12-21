@@ -19,12 +19,12 @@ Fonte humana: METHODOLOGY.md, seção "Fase 4: Execução". Os cards vêm da Fas
 O conteúdo de cada estado, por tipo de card, está no template do tipo (`templates/cards/`). Aqui ficam só as regras comuns a todos os tipos.
 - **`Elaboration`:** a automação preenche os campos que o template do tipo pede para esse estado. O que não tem suporte fica "a definir" e vira pergunta ao humano.
 - **`Plan`:**
-  - Cada task é uma subtarefa do card (tipo `task`, `schemas/card.md`) com número, `acao`, `entrada`, `saida` verificável, `executor` (`automação` ou `humano`) e `depende_de`, sem ciclos. O plano não vai para a descrição do card.
+  - Cada task é uma subtarefa do card (tipo `task`, `schemas/card.md`) com número, `acao`, `entrada`, `saida` verificável e `depende_de`, sem ciclos. Toda task é um passo que a automação executa; decisão ou confirmação humana não vira task e aparece como pendência (ver `Implementation`). O plano não vai para a descrição do card.
   - Cada critério de fechamento do tipo é coberto por ao menos uma task, e toda task aponta o que serve.
   - A última task confere a saída e a registra onde o card a destina.
-  - A duração das tasks `humano` e o `timebox` são opcionais e do humano, informados no card. A automação não os pergunta nem os estima; se constarem, avisa quando a soma das durações passar do `timebox`.
+  - A duração das tasks e o `timebox` são opcionais e do humano, informados no card. A automação não os pergunta nem os estima; se constarem, avisa quando a soma das durações passar do `timebox`.
   - O plano só é gravado com a confirmação do humano.
-- **`Implementation`:** a automação executa só as subtarefas `automação`, registra o resultado na própria subtarefa e a move de `Backlog` para `UAT`; só a leva a `Closed` depois da confirmação do humano (`UAT` significa resultado entregue, esperando conferência; ADR 0039); nas `humano`, registra o que o humano informa. Quem conclui a subtarefa é o humano. Nunca inventa dado, fonte ou número.
+- **`Implementation`:** a automação executa todas as subtarefas, registra o resultado na própria subtarefa e a move de `Backlog` para `UAT` (resultado entregue, esperando conferência; ADR 0039), abrindo uma pendência de `confirmação` no card pai; só a leva a `Closed` depois do comentário do responsável confirmando. Quando precisa de decisão humana (dúvida, inconsistência, decisão ou confirmação), para no passo, mantém a subtarefa em `Backlog`, anota onde parou e comenta a pendência no card pai; o responsável do card pai responde em comentário, e a automação retoma quando invocada de novo (ADR 0040). Antes e durante a execução, confere o que entra contra o já decidido (fontes, decisões, artefatos confirmados) e abre pendência de `inconsistência` em vez de escolher um lado. Nunca inventa dado, fonte ou número.
 - **`Testing`:** a automação confere a saída contra os critérios do template do tipo e lista o que falta.
 - **`Closed`:** a automação confere que o resultado está registrado onde o template do tipo destina. Nunca marca `Validada` ou `Refutada`.
 
@@ -52,7 +52,7 @@ PoC Canvas (elaboração, resultados e decisão, `templates/artefatos/poc-canvas
 Os da Fase 3; esta fase não cria cards novos de épico, exceto `bug` e `enabler` descobertos durante a execução (a confirmar).
 
 ## Validações
-- Cada transição de estado de card tem registro de quem a fez (humano; no caso das subtarefas `automacao`, a automação, com a confirmação do humano registrada para `Closed`).
+- Cada transição de estado de card tem registro de quem a fez (humano; no caso das subtarefas, a automação, com a confirmação do humano, por comentário do responsável no card pai, registrada para `Closed`).
 - Card em `Plan` tem subtarefas (tasks) com todos os campos, sem ciclo em `depende_de`, com cada critério de fechamento coberto e, se o humano informou `timebox` e durações, a soma das durações dentro do `timebox`; em `Implementation` ou depois, tem plano; em cada estado, tem o que o template do tipo pede para ele; em `Closed`, tem resultado registrado e a hipótese afetada.
 - Nenhuma hipótese `Validada` ou `Refutada` sem evidência de nível 2 conforme o critério e confirmação humana.
 - Alternativas de PoC compararam entradas e critérios iguais, e a escolha tem motivo e confirmação humana no PoC Canvas.
@@ -62,7 +62,7 @@ Os da Fase 3; esta fase não cria cards novos de épico, exceto `bug` e `enabler
 Cada épico (PoC, MVP ou Feature) tem os resultados registrados para cada hipótese que se propôs a validar. Verificável pelo validador de fase.
 
 ## Pontos de confirmação humana
-Toda transição de estado (exceto as subtarefas `automacao`, em que o humano confirma o resultado antes de `Closed`); o resultado de cada PoC; a escolha da abordagem; o veredito de qualquer hipótese.
+Toda transição de estado (exceto as subtarefas, em que o responsável confirma o resultado por comentário no card pai antes de `Closed`); o resultado de cada PoC; a escolha da abordagem; o veredito de qualquer hipótese.
 
 ## Em aberto
 - Seções por estado dos templates de `experiment`, `story`, `enabler` e `bug` (o do `spike` já as tem).
