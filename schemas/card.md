@@ -16,6 +16,7 @@ Campos comuns dos cards de trabalho da Fase 3: `story`, `experiment`, `spike`, `
 | `produz` | enum | só em `spike`, opcional | `ponto_de_chegada`: o spike que produz o ponto de chegada exigido para fatiar, só por exceção, quando o humano pede investigação (`specs/3-stories.md`, ADR 0042). |
 | `habilita` / `afeta` | ID | `enabler` / `bug` | Card que o enabler habilita ou o bug afeta (no lugar de `hipoteses`). |
 | `saida_esperada`, `criterio_de_fechamento`, `fontes[]` | texto, texto, lista de referências | `spike`, a partir de `Elaboration` | Preenchidos na elaboração (`templates/cards/spike.md`). |
+| `componente` | texto | só se o `project.yml` declara `codigo` e o card escreve código | `nome` de um item de `codigo` do `project.yml` onde o card atua (ADR 0044). Sem ele, a Fase 4 pergunta ao humano em vez de escolher. |
 | `timebox` | duração e pessoas | não | Opcional, preenchido pelo humano no card (ADR 0037); a automação não o pergunta nem o preenche. |
 | `abordagem`, `poc_canvas`, `fatia` | texto, referência, inteiro | `experiment` com label `PoC` | Abordagem `A<n>` testada, referência ao PoC Canvas do épico e número da fatia (seção 8 do PoC Canvas). |
 

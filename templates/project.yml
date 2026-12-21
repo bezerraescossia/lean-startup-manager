@@ -19,4 +19,12 @@ jira:
 # Opcional. Padrão: projects/<slug>/fontes (ADR 0005)
 fontes: fontes
 
+# Opcional. Repositórios de código da solução (uma solução pode ter vários, por exemplo um por microserviço).
+# Só ponteiros: o código em si nunca é copiado para este repositório (ADR 0044).
+codigo:
+  - nome: <id curto do componente>      # único no projeto; [a-z0-9-]+
+    caminho: <pasta local do repositório, absoluta ou relativa à pasta do projeto>
+    remoto: <URL do repositório>        # opcional; sem segredos
+    descricao: <o que o componente faz> # opcional
+
 ciclo_atual: 1                  # incrementado na Fase 5, ao iniciar novo ciclo
