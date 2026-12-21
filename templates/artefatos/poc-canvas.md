@@ -23,9 +23,9 @@ Do Enquadramento: o ciclo de escopo `poc`, seu `tempo` (duração e pessoas) e o
 
 ## 5. Riscos e dependências abertas
 
-## 6. Ponto de chegada *(Fase 3, produzido por um spike)*
-O que, concretamente observável, faz o critério de sucesso das hipóteses passar: os cenários finais do PoC e os elementos de cada um. **Condição para fatiar**: sem o ponto de chegada confirmado, as fatias (seção 8) não são criadas. Se ele ainda não é conhecido, a Fase 3 cria primeiro o spike que o produz (card `spike` com `produz: ponto_de_chegada`). Não inventar: cada cenário e elemento tem fonte (F-nnn, a Lista ou decisão humana).
-- **Spike que o produz:** `SP-<nnn>`
+## 6. Ponto de chegada *(Fase 3)*
+O que, concretamente observável, faz o critério de sucesso das hipóteses passar: os cenários finais do PoC e os elementos de cada um. **Condição para fatiar**: sem o ponto de chegada confirmado, as fatias (seção 8) não são criadas. Se ele ainda não é conhecido, a Fase 3 o define com o humano no prompt (ADR 0042); só se o humano pedir investigação cria o spike (card `spike` com `produz: ponto_de_chegada`). Não inventar: cada cenário e elemento tem fonte (F-nnn, a Lista ou decisão humana).
+- **Spike que o produz (só se houve):** `SP-<nnn>`
 - **Confirmado por e em:**
 | # | Cenário final / caso | Elementos e dimensões de complexidade (o que ele exige) | Hipótese que cobre | Fonte |
 |---|---|---|---|---|

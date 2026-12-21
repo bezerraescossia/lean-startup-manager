@@ -4,7 +4,7 @@ Pesquisa necessária que já pode melhorar a evidência de uma hipótese. Campos
 
 ## Criação (Fase 3, `Backlog`)
 Título, tipo, `hipoteses[]` (as que a pesquisa pode ajudar a validar) e, opcionalmente, `produz`.
-- `produz`: opcional; `ponto_de_chegada` marca o spike cuja saída é o **ponto de chegada** do PoC Canvas (seção 6) ou do MVP Canvas (seção 8). Sua saída esperada: os cenários finais e seus elementos, com fonte; dimensões de complexidade ordenadas. Confirmada por um humano.
+- `produz`: opcional; `ponto_de_chegada` (só por exceção, ADR 0042: o ponto de chegada se define no prompt, na Fase 3) marca o spike cuja saída é o **ponto de chegada** do PoC Canvas (seção 6) ou do MVP Canvas (seção 8). Sua saída esperada: os cenários finais e seus elementos, com fonte; dimensões de complexidade ordenadas. Confirmada por um humano.
 
 ## `Elaboration`
 - `pergunta`: o que se quer descobrir.

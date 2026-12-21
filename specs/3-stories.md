@@ -14,7 +14,7 @@ Fonte humana: METHODOLOGY.md, seção "Fase 3: Stories". A elaboração (detalha
 ## Portão (restrição da Fase 3)
 **A Fase 3 só cria cards de épicos com `status = Elaboration`.** Épico em `Backlog`, `Implementation` ou `Closed` não recebe cards desta fase; a skill para e informa o estado.
 - O épico em `Elaboration` tem `revisoes` com `backlog` e um `responsavel` (decisão humana, `schemas/epico.md`, ADR 0034).
-- **Fatias:** o ponto de chegada está registrado e confirmado por um humano (ou o spike que o produz está criado).
+- **Fatias:** o ponto de chegada está registrado e confirmado por um humano (ou, se o humano pediu investigação, o spike que o produz está criado; ADR 0042).
 - **Épico de PoC:** o PoC Canvas está `Confirmado` (seções 1 a 5). Completar as seções 6 e 7 nesta fase o devolve a `Rascunho` (`ciclo-de-vida.md`); em rodadas seguintes, vale a confirmação das seções 1 a 5 registrada no Histórico e não alterada desde então (o validador confere), e as seções completadas depois são confirmadas por um humano ao fim.
 - **Épico de MVP:** o MVP Canvas está `Confirmado` e o épico de PoC dele, se houver, está `Closed` com a abordagem decidida (`schemas/epico.md`, regra 6).
 - **Épico de Feature:** as hipóteses de que ele depende foram validadas e o épico de PoC dele, se houver, está `Closed`.
@@ -24,11 +24,11 @@ Fonte humana: METHODOLOGY.md, seção "Fase 3: Stories". A elaboração (detalha
 ## Regra do ponto de chegada (fatiamento reprodutível)
 Fatiar é partir de um **ponto de chegada** conhecido e ir de trás para a frente: a última fatia coincide com ele, e as anteriores são os caminhos mais simples até ele. Sem ponto de chegada, a ordem das fatias não tem critério. Vale para os experimentos do PoC e para as stories de MVP e de Feature.
 1. **Ponto de chegada:** para cada hipótese do épico, perguntar *"o que, concretamente observável, faria o critério de sucesso passar?"* (por exemplo, os cenários finais e os elementos de cada um).
-2. **Teste de portão:** dá para listá-lo **sem inventar nada** (cada cenário e elemento com fonte: F-nnn, a Lista ou decisão humana)? Se sim, fatiar (passo 5). **Se não, a Fase 3 cria primeiro o spike que o produz** (`spike` com `produz: ponto_de_chegada`) e **não cria as fatias**.
-3. **Spike do ponto de chegada:** saída esperada, os cenários finais, os elementos de cada um e as dimensões de complexidade (tipo de via, curva, vegetação, prédio, veículo, quantidade de objetos etc.), com fonte. Registrada na seção "Ponto de chegada" do Canvas e **confirmada por um humano**.
+2. **Teste de portão:** dá para listá-lo **sem inventar nada** (cada cenário e elemento com fonte: F-nnn, a Lista ou decisão humana)? Se sim, fatiar (passo 5). **Se não, a Fase 3 conduz a definição no prompt** (item 3) e **não cria as fatias** antes da confirmação humana.
+3. **Definição no prompt (ADR 0042):** a skill levanta candidatos nas fontes (`F-nnn` e trecho), pergunta ao humano o que falta (cenários finais, elementos de cada um, dimensões de complexidade e a ordem delas), registra cada resposta como decisão humana (quem e quando) e preenche a seção "Ponto de chegada" do Canvas, que é **confirmada por um humano**. Nunca inventa cenário, elemento ou número. **Spike por exceção:** só se cria o spike com `produz: ponto_de_chegada` se o humano disser que precisa investigar algo que a definição no prompt não resolve.
 4. **Dimensões ordenadas** por dependência e custo.
-5. **Fatias:** a primeira é o menor caminho que atravessa todas as camadas; cada seguinte soma uma dimensão, tem a sua pergunta de passa ou falha e aponta para o elemento do ponto de chegada que cobre; a última coincide com o ponto de chegada. As fatias dependem (`depende_de`) do spike.
-Consequência: a Fase 3 roda em **duas rodadas** por épico: a primeira cria o spike do ponto de chegada (e os enablers e spikes que não dependem dele); a segunda, depois que o spike fechou (Fase 4) e o ponto de chegada foi confirmado, cria as fatias. Se o ponto de chegada já é conhecido, há uma rodada só.
+5. **Fatias:** a primeira é o menor caminho que atravessa todas as camadas; cada seguinte soma uma dimensão, tem a sua pergunta de passa ou falha e aponta para o elemento do ponto de chegada que cobre; a última coincide com o ponto de chegada. Quando houve spike, as fatias dependem (`depende_de`) dele.
+Consequência: a Fase 3 roda em **uma rodada** por épico quando o ponto de chegada é conhecido ou definido no prompt. Só há **duas rodadas** se houver spike: a primeira o cria (e os enablers e spikes que não dependem dele); a segunda, depois que o spike fechou (Fase 4) e o ponto de chegada foi confirmado, cria as fatias.
 
 ## O que a Fase 3 cria, por tipo de épico
 - **Épico de PoC:** experimentos (`experiment`, label `PoC`) em **fatias verticais progressivas**, além de spikes e enablers necessários. Cada fatia atravessa todas as camadas da abordagem escolhida, responde a uma pergunta de passa ou falha e aumenta em complexidade e em cenários (por exemplo, uma rua; depois uma rua com curva; depois uma rua com uma árvore), até onde o PoC conseguir chegar. Novas fatias entram em nova rodada da Fase 3, conforme o que se aprende. As abordagens e as fatias são registradas no **PoC Canvas** (seções 6 a 8).
@@ -39,7 +39,7 @@ Consequência: a Fase 3 roda em **duas rodadas** por épico: a primeira cria o s
 
 | # | Passo | Produz | Artefato / Card de destino | Confirmação humana |
 |---|---|---|---|---|
-| 0 | Verificar o **ponto de chegada** (regra acima): se não é conhecido, criar o spike que o produz e **parar antes das fatias** | Spike `ponto_de_chegada` | card spike; PoC Canvas (seção 6) ou MVP Canvas (seção 8) | sim, o ponto de chegada |
+| 0 | Verificar o **ponto de chegada** (regra acima): se não é conhecido, defini-lo com o humano no prompt e **parar antes das fatias** até a confirmação (spike só por exceção) | Ponto de chegada | PoC Canvas (seção 6) ou MVP Canvas (seção 8); card spike, se houver exceção | sim, o ponto de chegada |
 | 1 | Para cada hipótese do épico, perguntar "o que precisa existir ou acontecer para validá-la?" e propor os cards (tipo, hipóteses, título curto) | Lista de cards propostos | proposta | sim, a lista |
 | 2 | (PoC) Levantar as abordagens candidatas (Lean Canvas e fontes; se a equipe não sabe um caminho, ver "Abordagens propostas pelo agente") e registrá-las no PoC Canvas com numeração única `A<n>` e origem | Abordagens | PoC Canvas (seção 7) | sim, as abordagens a testar |
 | 3 | (PoC, só com ponto de chegada confirmado) Propor as fatias progressivas do PoC, derivadas do ponto de chegada (pergunta de passa ou falha de cada uma, hipóteses a que contribui) e registrá-las no PoC Canvas | Fatias | PoC Canvas (seção 8) | sim, a lista de fatias |
@@ -51,7 +51,7 @@ Consequência: a Fase 3 roda em **duas rodadas** por épico: a primeira cria o s
 
 ## Regras
 - Todo card carrega `hipoteses` (≥ 1) e o épico pai, exceto `enabler` e `bug`, que apontam o card que habilitam ou afetam. Hipótese medida pelo conjunto do épico, sem card próprio (por exemplo, o prazo do PoC), fica registrada no Canvas com o motivo.
-- **Fatia só com ponto de chegada confirmado:** sem ele, só o spike que o produz e enablers.
+- **Fatia só com ponto de chegada confirmado:** sem ele, só enablers e, se houver, o spike que o produz.
 - **Fatia vertical:** atravessa todas as camadas, rapidamente testável, cabe em um sprint, deixa a solução utilizável e mede algo. Cada componente é real, ainda que na forma mais simples: uma resposta pronta, escrita à mão, para uma pergunta fixa não é fatia vertical, porque não exercita nenhuma camada real. Fatia que não cabe no sprint ou não é testável logo é dividida.
 - A primeira fatia é a menor possível, com cada componente na forma mais simples; as seguintes aumentam em complexidade e em cenários. Feature é extensão da solução já validada.
 - **PoC:** alternativas para a mesma hipótese compartilham as mesmas entradas de teste e os mesmos critérios de comparação, definidos antes de executar (na elaboração, Fase 4).

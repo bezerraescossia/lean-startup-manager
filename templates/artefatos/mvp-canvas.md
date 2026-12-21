@@ -33,9 +33,9 @@ Em branco enquanto o épico de PoC não fechou. Copiada da **decisão do PoC Can
 - **Se o PoC foi dispensado:** a evidência de nível 1 sólida e quem decidiu (decisão humana).
 - **Quem confirmou a escolha** e quando.
 
-## 8. Ponto de chegada *(Fase 3, produzido por um spike)*
-O que, concretamente observável, faz o critério de sucesso das hipóteses do MVP passar: os cenários finais e os elementos de cada um. **Condição para fatiar**: sem o ponto de chegada confirmado, as stories não são criadas; se ainda não é conhecido, a Fase 3 cria antes o spike que o produz. Nada inventado: cada item tem fonte (F-nnn, a Lista ou decisão humana).
-- **Spike que o produz:** `SP-<nnn>` · **Confirmado por e em:**
+## 8. Ponto de chegada *(Fase 3)*
+O que, concretamente observável, faz o critério de sucesso das hipóteses do MVP passar: os cenários finais e os elementos de cada um. **Condição para fatiar**: sem o ponto de chegada confirmado, as stories não são criadas; se ainda não é conhecido, a Fase 3 o define com o humano no prompt (ADR 0042), e só cria spike se o humano pedir investigação. Nada inventado: cada item tem fonte (F-nnn, a Lista ou decisão humana).
+- **Spike que o produz (só se houve):** `SP-<nnn>` · **Confirmado por e em:**
 | # | Cenário final | Elementos e dimensões de complexidade | Hipótese que cobre | Fonte |
 |---|---|---|---|---|
 

@@ -13,7 +13,7 @@ Campos comuns dos cards de trabalho da Fase 3: `story`, `experiment`, `spike`, `
 | `labels[]` | lista | não | `blocked` (pausado; estado não muda); `PoC` (só em `experiment`, a testar). |
 | `ciclo` | inteiro | sim | Ciclo do épico. |
 | `depende_de[]` | lista de IDs | não | Outros cards; sem ciclos. |
-| `produz` | enum | só em `spike`, opcional | `ponto_de_chegada`: o spike que produz o ponto de chegada exigido para fatiar (`specs/3-stories.md`). |
+| `produz` | enum | só em `spike`, opcional | `ponto_de_chegada`: o spike que produz o ponto de chegada exigido para fatiar, só por exceção, quando o humano pede investigação (`specs/3-stories.md`, ADR 0042). |
 | `habilita` / `afeta` | ID | `enabler` / `bug` | Card que o enabler habilita ou o bug afeta (no lugar de `hipoteses`). |
 | `saida_esperada`, `criterio_de_fechamento`, `fontes[]` | texto, texto, lista de referências | `spike`, a partir de `Elaboration` | Preenchidos na elaboração (`templates/cards/spike.md`). |
 | `timebox` | duração e pessoas | não | Opcional, preenchido pelo humano no card (ADR 0037); a automação não o pergunta nem o preenche. |

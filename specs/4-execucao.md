@@ -40,7 +40,7 @@ O conteúdo de cada estado, por tipo de card, está no template do tipo (`templa
 6. Executar as stories, medir e registrar os resultados na Lista (método, data, contexto, nível).
 
 ## Regras
-- O spike que produz o **ponto de chegada** (`produz: ponto_de_chegada`) é trabalhado antes de qualquer fatia: ao fechar, registra a saída na seção "Ponto de chegada" do Canvas, para confirmação humana, e a Fase 3 roda a rodada das fatias.
+- O spike que produz o **ponto de chegada** (`produz: ponto_de_chegada`), que só existe por exceção (ADR 0042), é trabalhado antes de qualquer fatia: ao fechar, registra a saída na seção "Ponto de chegada" do Canvas, para confirmação humana, e a Fase 3 roda a rodada das fatias.
 - Resultado de PoC que mede comportamento é nível 2; benchmark ou documentação, sem execução, é nível 1 (`niveis-de-evidencia.md`).
 - Card concluído sem resultado registrado, ou com nível incoerente com o observado, é inválido.
 - Veredito de hipótese e escolha de abordagem têm confirmação humana registrada.
