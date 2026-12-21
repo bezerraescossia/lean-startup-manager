@@ -17,7 +17,7 @@ Título, tipo, `hipoteses[]` (as que a pesquisa pode ajudar a validar) e, opcion
 Tasks como subtarefas do card, conforme a regra comum. Os critérios a cobrir são os do `criterio_de_fechamento`; a última task confere a saída e a registra no destino do `Closed`.
 
 ## `Implementation`
-A automação executa todas as subtarefas do plano, por exemplo: ler fontes, pesquisar na web com termos genéricos (nunca nome de projeto, de pessoas ou clientes, nem texto das fontes) e redigir rascunho. Registra em `achados` o que foi encontrado, com fonte e o nível de evidência alcançado (documentação ou benchmark sem execução é nível 1). Lacuna ou inconsistência vira pendência no card pai (regra 4a, ADR 0040); nunca se inventa cenário, elemento, número ou fonte.
+A automação executa todas as subtarefas do plano, por exemplo: ler fontes, pesquisar na web com termos genéricos (nunca nome de projeto, de pessoas ou clientes, nem texto das fontes) e redigir rascunho. Registra em comentário da própria subtarefa ("Resultado (data)", ADR 0041) o que foi encontrado, com fonte e o nível de evidência alcançado (documentação ou benchmark sem execução é nível 1); o conjunto dos resultados forma os `achados` do spike. Lacuna ou inconsistência vira pendência no card pai (regra 4a, ADR 0040); nunca se inventa cenário, elemento, número ou fonte.
 
 ## `Testing`
 Conferir a saída contra o `criterio_de_fechamento` e listar o que falta.

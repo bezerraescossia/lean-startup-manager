@@ -19,5 +19,5 @@ confluence:
 
 jira:
   issue_types: {Epic, Bug, Story, Enabler, Experiment, Spike, Subtarefa} # epico_poc, epico_mvp, epico_feature, story, experiment, spike, enabler, bug, task (= Subtarefa, ADR 0038) (hipótese não é card; PoC é label de experiment)
-  status: {Backlog, Elaboration, Plan, Ready for implementation, Implementation, UAT, Closed}      # workflow por issue type; subtarefa (task): Backlog, UAT, Closed (ADR 0039); pendências como comentários do card pai (ADR 0040)
+  status: {Backlog, Elaboration, Plan, Ready for implementation, Implementation, UAT, Closed}      # workflow por issue type; subtarefa (task): Backlog, UAT, Closed (ADR 0039); pendências como comentários do card pai (ADR 0040); resultados e anotações como comentários da subtarefa (ADR 0041)
   campos: {Description, Revisões, Responsável, Resposta}      # Description: IDs das hipóteses que o card valida; Revisões (caixas: Backlog, Elaboration, Implementation) = `revisoes` do épico; Responsável (assignee) = `responsavel` (ADR 0034)
