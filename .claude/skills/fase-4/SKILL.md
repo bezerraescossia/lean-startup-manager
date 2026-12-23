@@ -1,6 +1,6 @@
 ---
 name: fase-4
-description: Executa a Fase 4 (Execução) da metodologia Lean Startup para um card: trabalha o card conforme o estado em que um humano o colocou (Elaboration, Plan, Implementation, Testing, Closed), seguindo o template do tipo do card. Por ora só o template do spike tem seções por estado; os demais tipos param com aviso.
+description: Executa a Fase 4 (Execução) da metodologia Lean Startup para um card: trabalha o card conforme o estado em que um humano o colocou (Elaboration, Plan, Implementation, Testing, Closed), seguindo o template do tipo do card. Os templates de spike, enabler e experiment têm seções por estado; story e bug param com aviso.
 argument-hint: <slug-do-projeto> <ID-do-card>
 ---
 

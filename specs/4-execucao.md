@@ -36,7 +36,7 @@ O conteúdo de cada estado, por tipo de card, está no template do tipo (`templa
 
 ## Passos
 1. Para cada card, agir conforme o estado em que está (tabela acima).
-2. **Experimentos do PoC (fatias):** executar cada fatia sobre as entradas de teste, comparar pelos critérios definidos antes, registrar o resultado no PoC Canvas (seção 10: observado, conforme o critério, nível, data, contexto) e, havendo alternativas, a **abordagem escolhida e o motivo** (seção 11). Critério alterado depois de ver o resultado torna o resultado `inconclusivo`.
+2. **Experimentos do PoC (fatias):** com as entradas, os critérios e o resultado esperado da fatia confirmados por um humano na seção 9 antes do `Plan` (ADR 0049), executar cada fatia sobre as entradas de teste, comparar pelos critérios definidos antes, registrar o resultado no PoC Canvas (seção 10: observado, conforme o critério, nível, data, contexto) e, havendo alternativas, a **abordagem escolhida e o motivo** (seção 11). Critério alterado depois de ver o resultado torna o resultado `inconclusivo`.
 3. **Registro na Lista:** o resultado entra como evidência no item da hipótese afetada (`schemas/evidencia.md`). A automação **nunca marca `Validada` ou `Refutada`**: isso exige evidência de nível 2 conforme o critério e confirmação humana.
 4. **Nenhuma abordagem passou:** no MVP, interromper e ir à Fase 5 sem esgotar o orçamento do ciclo; em Feature, falha local (`blocked` ou `Closed`, conforme a decisão humana).
 5. **Abordagem escolhida e épico de PoC fechado:** voltar à Fase 3 para o épico que ele destrava (MVP ou Feature): MVP Canvas e stories de construção. Se a PoC deixou claro que há novas fatias a testar, voltar à Fase 3 no próprio épico de PoC.
@@ -65,10 +65,10 @@ Os da Fase 3; esta fase não cria cards novos de épico, exceto `bug` e `enabler
 Cada épico (PoC, MVP ou Feature) tem os resultados registrados para cada hipótese que se propôs a validar. Verificável pelo validador de fase.
 
 ## Pontos de confirmação humana
-Toda transição de estado (exceto as subtarefas, em que o responsável confirma o resultado por comentário no card pai antes de `Closed`); o resultado de cada PoC; a escolha da abordagem; o veredito de qualquer hipótese.
+Toda transição de estado (exceto as subtarefas, em que o responsável confirma o resultado por comentário no card pai antes de `Closed`); as entradas, os critérios e o resultado esperado de cada fatia, antes de executar; o resultado de cada PoC; a escolha da abordagem; o veredito de qualquer hipótese.
 
 ## Em aberto
-- Seções por estado dos templates de `experiment`, `story` e `bug` (os do `spike` e do `enabler` já as têm, ADR 0045).
+- Seções por estado dos templates de `story` e `bug` (os do `spike`, do `enabler` e do `experiment` já as têm, ADRs 0045 e 0049).
 - Se `bug` e `enabler` descobertos na execução podem ser criados nesta fase ou só na Fase 3.
 - O que a automação pode de fato executar em `Implementation` nos tipos que não têm seções por estado no template (a execução é do time).
-- Skill `fase-4` além do spike e validador da fase.
+- Skill `fase-4` para `story` e `bug`, e validador da fase.

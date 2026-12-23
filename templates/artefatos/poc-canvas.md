@@ -63,6 +63,11 @@ Escrito antes de executar, no formato "Acreditamos que… Saberemos que estamos 
 | Critério / fatia | Sucesso | Falha |
 |---|---|---|
 
+### Confirmação por fatia
+Antes de executar, o humano confirma as entradas, os critérios e o resultado esperado de cada fatia (ADR 0049). A linha "Fase 4" só é marcada com as seções 9 a 11 completas.
+| Fatia | Confirmado por e em |
+|---|---|
+
 ## 10. Resultados *(Fase 4)*
 | Fatia / critério | Observado | Conforme? | Nível de evidência | Data e contexto | Evidência registrada em (item da Lista) |
 |---|---|---|---|---|---|

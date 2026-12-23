@@ -15,11 +15,12 @@ Documento do **épico de PoC** (`schemas/epico.md`, `tipo = poc`): resume o que 
 | `entradas_de_teste[]` | lista | antes de executar | Casos fixos, iguais para qualquer abordagem concorrente da mesma hipótese. |
 | `criterios_comparacao[]` | lista | antes de executar | Desempenho, custo, qualidade, esforço (ou outros), definidos **antes** de executar. |
 | `resultado_esperado` | objeto | antes de executar | `sucesso` e `falha`, por critério ou fatia, no formato de hipótese, escritos **antes** de executar. |
+| `confirmacoes_de_fatia[]` | lista | antes de executar a fatia | `fatia`, `confirmado_por`, `confirmado_em`: o humano confirma entradas, critérios e resultado esperado da fatia na seção 9 (ADR 0049). |
 | `resultados[]` | lista | Fase 4 | `observado`, `conforme_criterio`, `nivel_evidencia`, `data`, `contexto`, onde a evidência foi registrada. |
 | `decisao` | objeto | Fase 4 | `abordagem_escolhida` (`A<n>`), `motivo`, `confirmada_por`, `confirmada_em`. Obrigatória ao fechar o épico; se nenhuma passou, o registro disso. |
 
 ## Regras de validade
-1. Sem `resultado_esperado` e critérios de sucesso e de falha escritos antes da execução: inválido (a elaboração do card, Fase 4, os fecha antes de executar).
+1. Sem `resultado_esperado` e critérios de sucesso e de falha escritos antes da execução: inválido (a elaboração do card, Fase 4, os fecha antes de executar, com a confirmação humana da fatia na seção 9; a linha "Fase 4" só é marcada com as seções 9 a 11 completas).
 2. Alternativas para a mesma hipótese compartilham `entradas_de_teste` e `criterios_comparacao`; sem isso não há comparação.
 3. Resultado que mede comportamento (a abordagem rodou sobre as entradas de teste) é evidência de **nível 2** para a hipótese de factibilidade (`specs/transversal/niveis-de-evidencia.md`). Benchmark ou documentação, sem execução, é nível 1. Proposta de abordagem (nível 0) nunca é evidência.
 4. Resultado exige registro como evidência no item da Lista afetado. A mudança de status da hipótese precisa de confirmação humana.
